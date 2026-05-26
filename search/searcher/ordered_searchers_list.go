@@ -22,14 +22,8 @@ type OrderedSearcherList []search.Searcher
 
 // sort.Interface
 
-func (otrl OrderedSearcherList) Len() int {
-	return len(otrl)
-}
+func (otrl OrderedSearcherList) Len() int { _ = "STUB: not implemented"; return 0 }
 
-func (otrl OrderedSearcherList) Less(i, j int) bool {
-	return otrl[i].Count() < otrl[j].Count()
-}
+func (otrl OrderedSearcherList) Less(i, j int) bool { _ = "STUB: not implemented"; return false }
 
-func (otrl OrderedSearcherList) Swap(i, j int) {
-	otrl[i], otrl[j] = otrl[j], otrl[i]
-}
+func (otrl OrderedSearcherList) Swap(i, j int) { _ = "STUB: not implemented"; return }

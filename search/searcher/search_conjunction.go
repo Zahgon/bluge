@@ -15,8 +15,6 @@
 package searcher
 
 import (
-	"sort"
-
 	"github.com/blugelabs/bluge/search"
 )
 
@@ -32,224 +30,72 @@ type ConjunctionSearcher struct {
 func NewConjunctionSearcher(indexReader search.Reader,
 	qsearchers []search.Searcher, scorer search.CompositeScorer, options search.SearcherOptions) (
 	search.Searcher, error) {
+	_ = "STUB: not implemented"
 	// build the sorted downstream searchers
-	searchers := make(OrderedSearcherList, len(qsearchers))
-	for i, searcher := range qsearchers {
-		searchers[i] = searcher
-	}
-	sort.Sort(searchers)
-
-	// attempt the "unadorned" conjunction optimization only when we
-	// do not need extra information like freq-norm's or term vectors
-	if len(searchers) > 1 &&
-		options.Score == optionScoringNone && !options.IncludeTermVectors {
-		rv, err := optimizeCompositeSearcher("conjunction:unadorned",
-			indexReader, searchers, options)
-		if err != nil || rv != nil {
-			return rv, err
-		}
-	}
-
-	// build our searcher
-	rv := ConjunctionSearcher{
-		options:   options,
-		searchers: searchers,
-		currs:     make([]*search.DocumentMatch, len(searchers)),
-		scorer:    scorer,
-	}
-
-	// attempt push-down conjunction optimization when there's >1 searchers
-	if len(searchers) > 1 {
-		rv, err := optimizeCompositeSearcher("conjunction",
-			indexReader, searchers, options)
-		if err != nil || rv != nil {
-			return rv, err
-		}
-	}
-
-	return &rv, nil
+	return *new(search.Searcher), nil
 }
 
-func (s *ConjunctionSearcher) Size() int {
-	sizeInBytes := reflectStaticSizeConjunctionSearcher + sizeOfPtr
+// attempt the "unadorned" conjunction optimization only when we
+// do not need extra information like freq-norm's or term vectors
 
-	for _, entry := range s.searchers {
-		sizeInBytes += entry.Size()
-	}
+// build our searcher
 
-	for _, entry := range s.currs {
-		if entry != nil {
-			sizeInBytes += entry.Size()
-		}
-	}
+// attempt push-down conjunction optimization when there's >1 searchers
 
-	return sizeInBytes
-}
+func (s *ConjunctionSearcher) Size() int { _ = "STUB: not implemented"; return 0 }
 
 func (s *ConjunctionSearcher) initSearchers(ctx *search.Context) error {
-	var err error
+	_ = "STUB: not implemented"
+
 	// get all searchers pointing at their first match
-	for i, searcher := range s.searchers {
-		if s.currs[i] != nil {
-			ctx.DocumentMatchPool.Put(s.currs[i])
-		}
-		s.currs[i], err = searcher.Next(ctx)
-		if err != nil {
-			return err
-		}
-	}
-	s.initialized = true
 	return nil
 }
 
 func (s *ConjunctionSearcher) Next(ctx *search.Context) (*search.DocumentMatch, error) {
-	if !s.initialized {
-		err := s.initSearchers(ctx)
-		if err != nil {
-			return nil, err
-		}
-	}
-	var rv *search.DocumentMatch
-	var err error
-OUTER:
-	for s.maxIDIdx < len(s.currs) && s.currs[s.maxIDIdx] != nil {
-		maxID := s.currs[s.maxIDIdx].Number
-
-		i := 0
-		for i < len(s.currs) {
-			if s.currs[i] == nil {
-				return nil, nil
-			}
-
-			if i == s.maxIDIdx {
-				i++
-				continue
-			}
-
-			cmp := docNumberCompare(maxID, s.currs[i].Number)
-			if cmp == 0 {
-				i++
-				continue
-			}
-
-			if cmp < 0 {
-				// maxID < currs[i], so we found a new maxIDIdx
-				s.maxIDIdx = i
-
-				// advance the positions where [0 <= x < i], since we
-				// know they were equal to the former max entry
-				maxID = s.currs[s.maxIDIdx].Number
-				for x := 0; x < i; x++ {
-					err = s.advanceChild(ctx, x, maxID)
-					if err != nil {
-						return nil, err
-					}
-				}
-
-				continue OUTER
-			}
-
-			// maxID > currs[i], so need to advance searchers[i]
-			err = s.advanceChild(ctx, i, maxID)
-			if err != nil {
-				return nil, err
-			}
-
-			// don't bump i, so that we'll examine the just-advanced
-			// currs[i] again
-		}
-
-		// if we get here, a doc matched all readers, so score and add it
-		rv = s.buildDocumentMatch(s.currs)
-
-		// we know all the searchers are pointing at the same thing
-		// so they all need to be bumped
-		for i, searcher := range s.searchers {
-			if s.currs[i] != rv {
-				ctx.DocumentMatchPool.Put(s.currs[i])
-			}
-			s.currs[i], err = searcher.Next(ctx)
-			if err != nil {
-				return nil, err
-			}
-		}
-
-		// don't continue now, wait for the next call to Next()
-		break
-	}
-
-	return rv, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
+// maxID < currs[i], so we found a new maxIDIdx
+
+// advance the positions where [0 <= x < i], since we
+// know they were equal to the former max entry
+
+// maxID > currs[i], so need to advance searchers[i]
+
+// don't bump i, so that we'll examine the just-advanced
+// currs[i] again
+
+// if we get here, a doc matched all readers, so score and add it
+
+// we know all the searchers are pointing at the same thing
+// so they all need to be bumped
+
+// don't continue now, wait for the next call to Next()
+
 func (s *ConjunctionSearcher) Advance(ctx *search.Context, number uint64) (*search.DocumentMatch, error) {
-	if !s.initialized {
-		err := s.initSearchers(ctx)
-		if err != nil {
-			return nil, err
-		}
-	}
-	for i := range s.searchers {
-		if s.currs[i] != nil && s.currs[i].Number >= number {
-			continue
-		}
-		err := s.advanceChild(ctx, i, number)
-		if err != nil {
-			return nil, err
-		}
-	}
-	return s.Next(ctx)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (s *ConjunctionSearcher) advanceChild(ctx *search.Context, i int, number uint64) (err error) {
-	if s.currs[i] != nil {
-		ctx.DocumentMatchPool.Put(s.currs[i])
-	}
-	s.currs[i], err = s.searchers[i].Advance(ctx, number)
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (s *ConjunctionSearcher) Count() uint64 {
+	_ = "STUB: not implemented"
 	// for now return a worst case
-	var sum uint64
-	for _, searcher := range s.searchers {
-		sum += searcher.Count()
-	}
-	return sum
-}
-
-func (s *ConjunctionSearcher) Close() (rv error) {
-	for _, searcher := range s.searchers {
-		err := searcher.Close()
-		if err != nil && rv == nil {
-			rv = err
-		}
-	}
-	return rv
-}
-
-func (s *ConjunctionSearcher) Min() int {
 	return 0
 }
 
-func (s *ConjunctionSearcher) DocumentMatchPoolSize() int {
-	rv := len(s.currs)
-	for _, s := range s.searchers {
-		rv += s.DocumentMatchPoolSize()
-	}
-	return rv
-}
+func (s *ConjunctionSearcher) Close() (rv error) { _ = "STUB: not implemented"; return nil }
+
+func (s *ConjunctionSearcher) Min() int { _ = "STUB: not implemented"; return 0 }
+
+func (s *ConjunctionSearcher) DocumentMatchPoolSize() int { _ = "STUB: not implemented"; return 0 }
 
 func (s *ConjunctionSearcher) buildDocumentMatch(constituents []*search.DocumentMatch) *search.DocumentMatch {
-	rv := constituents[0]
-	if s.options.Explain {
-		rv.Explanation = s.scorer.ExplainComposite(constituents)
-		rv.Score = rv.Explanation.Value
-	} else {
-		rv.Score = s.scorer.ScoreComposite(constituents)
-	}
-
-	rv.FieldTermLocations = search.MergeFieldTermLocations(
-		rv.FieldTermLocations, constituents[1:])
-
-	return rv
+	_ = "STUB: not implemented"
+	return nil
 }

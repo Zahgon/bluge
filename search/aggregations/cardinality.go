@@ -24,21 +24,15 @@ type CardinalityMetric struct {
 }
 
 func Cardinality(src search.TextValuesSource) *CardinalityMetric {
-	return &CardinalityMetric{
-		src: src,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (c *CardinalityMetric) Fields() []string {
-	return c.src.Fields()
-}
+func (c *CardinalityMetric) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (c *CardinalityMetric) Calculator() search.Calculator {
-	rv := &CardinalityCalculator{
-		src:    c.src,
-		sketch: hyperloglog.New16(),
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return *new(search.Calculator)
 }
 
 type CardinalityCalculator struct {
@@ -46,22 +40,10 @@ type CardinalityCalculator struct {
 	sketch *hyperloglog.Sketch
 }
 
-func (c *CardinalityCalculator) Value() float64 {
-	return float64(c.sketch.Estimate())
-}
+func (c *CardinalityCalculator) Value() float64 { _ = "STUB: not implemented"; return 0 }
 
-func (c *CardinalityCalculator) Consume(d *search.DocumentMatch) {
-	for _, val := range c.src.Values(d) {
-		c.sketch.Insert(val)
-	}
-}
+func (c *CardinalityCalculator) Consume(d *search.DocumentMatch) { _ = "STUB: not implemented"; return }
 
-func (c *CardinalityCalculator) Merge(other search.Calculator) {
-	if other, ok := other.(*CardinalityCalculator); ok {
-		_ = c.sketch.Merge(other.sketch)
-	}
-}
+func (c *CardinalityCalculator) Merge(other search.Calculator) { _ = "STUB: not implemented"; return }
 
-func (c *CardinalityCalculator) Finish() {
-
-}
+func (c *CardinalityCalculator) Finish() { _ = "STUB: not implemented"; return }

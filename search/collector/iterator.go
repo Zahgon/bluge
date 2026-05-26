@@ -26,17 +26,8 @@ type TopNIterator struct {
 }
 
 func (i *TopNIterator) Next() (*search.DocumentMatch, error) {
-	if i.err != nil {
-		return nil, i.err
-	}
-	if i.index < len(i.results) {
-		rv := i.results[i.index]
-		i.index++
-		return rv, nil
-	}
+	_ = "STUB: not implemented"
 	return nil, nil
 }
 
-func (i *TopNIterator) Aggregations() *search.Bucket {
-	return i.bucket
-}
+func (i *TopNIterator) Aggregations() *search.Bucket { _ = "STUB: not implemented"; return nil }

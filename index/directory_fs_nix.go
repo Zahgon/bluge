@@ -17,20 +17,7 @@
 
 package index
 
-import (
-	"os"
-	"path/filepath"
-)
-
 func (d *FileSystemDirectory) remove(kind string, id uint64) error {
-	segmentPath := filepath.Join(d.path, d.fileName(kind, id))
-	segmentFile, err := d.openExclusive(segmentPath, os.O_CREATE|os.O_RDWR, d.newFilePerm)
-	if err != nil {
-		return err
-	}
-	defer func() {
-		_ = segmentFile.Close()
-	}()
-
-	return os.Remove(segmentPath)
+	_ = "STUB: not implemented"
+	return nil
 }

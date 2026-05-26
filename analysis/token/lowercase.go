@@ -17,24 +17,16 @@
 package token
 
 import (
-	"bytes"
-	"unicode"
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type LowerCaseFilter struct{}
 
-func NewLowerCaseFilter() *LowerCaseFilter {
-	return &LowerCaseFilter{}
-}
+func NewLowerCaseFilter() *LowerCaseFilter { _ = "STUB: not implemented"; return nil }
 
 func (f *LowerCaseFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		token.Term = toLowerDeferredCopy(token.Term)
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
 // toLowerDeferredCopy will function exactly like
@@ -43,49 +35,18 @@ func (f *LowerCaseFilter) Filter(input analysis.TokenStream) analysis.TokenStrea
 // NOTE: because its possible that the lower-case
 // form of a rune has a different utf-8 encoded
 // length, in these cases a new byte array is allocated
-func toLowerDeferredCopy(s []byte) []byte {
-	j := 0
-	for i := 0; i < len(s); {
-		wid := 1
-		r := rune(s[i])
-		if r >= utf8.RuneSelf {
-			r, wid = utf8.DecodeRune(s[i:])
-		}
+func toLowerDeferredCopy(s []byte) []byte { _ = "STUB: not implemented"; return nil }
 
-		l := unicode.ToLower(r)
+// If the rune is already lowercased, just move to the
+// next rune.
 
-		// If the rune is already lowercased, just move to the
-		// next rune.
-		if l == r {
-			i += wid
-			j += wid
-			continue
-		}
+// Handles the Unicode edge-case where the last
+// rune in a word on the greek Σ needs to be converted
+// differently.
 
-		// Handles the Unicode edge-case where the last
-		// rune in a word on the greek Σ needs to be converted
-		// differently.
-		if l == 'σ' && i+2 == len(s) {
-			l = 'ς'
-		}
-
-		lwid := utf8.RuneLen(l)
-		if lwid > wid {
-			// utf-8 encoded replacement is wider
-			// for now, punt and defer
-			// to bytes.ToLower() for the remainder
-			// only known to happen with chars
-			//   Rune Ⱥ(570) width 2 - Lower ⱥ(11365) width 3
-			//   Rune Ⱦ(574) width 2 - Lower ⱦ(11366) width 3
-			rest := bytes.ToLower(s[i:])
-			rv := make([]byte, j+len(rest))
-			copy(rv[:j], s[:j])
-			copy(rv[j:], rest)
-			return rv
-		}
-		utf8.EncodeRune(s[j:], l)
-		i += wid
-		j += lwid
-	}
-	return s[:j]
-}
+// utf-8 encoded replacement is wider
+// for now, punt and defer
+// to bytes.ToLower() for the remainder
+// only known to happen with chars
+//   Rune Ⱥ(570) width 2 - Lower ⱥ(11365) width 3
+//   Rune Ⱦ(574) width 2 - Lower ⱦ(11366) width 3

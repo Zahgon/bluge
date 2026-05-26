@@ -23,28 +23,17 @@ import (
 type AllCollector struct {
 }
 
-func NewAllCollector() *AllCollector {
-	return &AllCollector{}
-}
+func NewAllCollector() *AllCollector { _ = "STUB: not implemented"; return nil }
 
 func (a *AllCollector) Collect(ctx context.Context, aggs search.Aggregations,
 	searcher search.Collectible) (search.DocumentMatchIterator, error) {
-	return &AllIterator{
-		ctx:           ctx,
-		neededFields:  aggs.Fields(),
-		bucket:        search.NewBucket("", aggs),
-		searcher:      searcher,
-		searchContext: search.NewSearchContext(searcher.DocumentMatchPoolSize(), 0),
-	}, nil
+	_ = "STUB: not implemented"
+	return *new(search.DocumentMatchIterator), nil
 }
 
-func (a *AllCollector) Size() int {
-	return 0
-}
+func (a *AllCollector) Size() int { _ = "STUB: not implemented"; return 0 }
 
-func (a *AllCollector) BackingSize() int {
-	return 0
-}
+func (a *AllCollector) BackingSize() int { _ = "STUB: not implemented"; return 0 }
 
 type AllIterator struct {
 	ctx           context.Context
@@ -56,52 +45,13 @@ type AllIterator struct {
 	done          bool
 }
 
-func (a *AllIterator) doneCleanup() {
-	a.done = true
-	_ = a.searcher.Close()
-}
+func (a *AllIterator) doneCleanup() { _ = "STUB: not implemented"; return }
 
 func (a *AllIterator) Next() (next *search.DocumentMatch, err error) {
-	if a.done {
-		return nil, nil
-	}
-	if a.hitNumber%CheckDoneEvery == 0 {
-		select {
-		case <-a.ctx.Done():
-			a.doneCleanup()
-			return nil, a.ctx.Err()
-		default:
-		}
-	}
-
-	next, err = a.searcher.Next(a.searchContext)
-	if err != nil {
-		a.doneCleanup()
-		return nil, err
-	}
-
-	if next == nil {
-		a.bucket.Finish()
-		a.doneCleanup()
-		return nil, nil
-	}
-
-	a.hitNumber++
-	next.HitNumber = a.hitNumber
-
-	if len(a.neededFields) > 0 {
-		err = next.LoadDocumentValues(a.searchContext, a.neededFields)
-		if err != nil {
-			a.doneCleanup()
-			return nil, err
-		}
-	}
-	// calculate aggregations
-	a.bucket.Consume(next)
-
-	return next, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (a *AllIterator) Aggregations() *search.Bucket {
-	return a.bucket
-}
+// calculate aggregations
+
+func (a *AllIterator) Aggregations() *search.Bucket { _ = "STUB: not implemented"; return nil }

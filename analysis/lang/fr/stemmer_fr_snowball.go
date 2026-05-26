@@ -15,23 +15,15 @@
 package fr
 
 import (
-	"github.com/blevesearch/snowballstem"
-	"github.com/blevesearch/snowballstem/french"
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type FrenchStemmerFilter struct {
 }
 
-func StemmerFilter() *FrenchStemmerFilter {
-	return &FrenchStemmerFilter{}
-}
+func StemmerFilter() *FrenchStemmerFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *FrenchStemmerFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		env := snowballstem.NewEnv(string(token.Term))
-		french.Stem(env)
-		token.Term = []byte(env.Current())
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }

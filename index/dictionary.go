@@ -15,8 +15,6 @@
 package index
 
 import (
-	"container/heap"
-
 	segment "github.com/blugelabs/bluge_segment_api"
 )
 
@@ -31,13 +29,9 @@ type dictionaryEntry struct {
 	count uint64
 }
 
-func (d *dictionaryEntry) Term() string {
-	return d.term
-}
+func (d *dictionaryEntry) Term() string { _ = "STUB: not implemented"; return "" }
 
-func (d *dictionaryEntry) Count() uint64 {
-	return d.count
-}
+func (d *dictionaryEntry) Count() uint64 { _ = "STUB: not implemented"; return 0 }
 
 type dictionary struct {
 	snapshot *Snapshot
@@ -45,77 +39,33 @@ type dictionary struct {
 	entry    dictionaryEntry
 }
 
-func (i *dictionary) Len() int { return len(i.cursors) }
-func (i *dictionary) Less(a, b int) bool {
-	return i.cursors[a].curr.Term() < i.cursors[b].curr.Term()
-}
-func (i *dictionary) Swap(a, b int) {
-	i.cursors[a], i.cursors[b] = i.cursors[b], i.cursors[a]
-}
+func (i *dictionary) Len() int           { _ = "STUB: not implemented"; return 0 }
+func (i *dictionary) Less(a, b int) bool { _ = "STUB: not implemented"; return false }
 
-func (i *dictionary) Push(x interface{}) {
-	i.cursors = append(i.cursors, x.(*segmentDictCursor))
-}
+func (i *dictionary) Swap(a, b int) { _ = "STUB: not implemented"; return }
 
-func (i *dictionary) Pop() interface{} {
-	n := len(i.cursors)
-	x := i.cursors[n-1]
-	i.cursors = i.cursors[0 : n-1]
-	return x
-}
+func (i *dictionary) Push(x interface{}) { _ = "STUB: not implemented"; return }
+
+func (i *dictionary) Pop() interface{} { _ = "STUB: not implemented"; return nil }
 
 func (i *dictionary) Next() (segment.DictionaryEntry, error) {
-	if len(i.cursors) == 0 {
-		return nil, nil
-	}
-	i.entry.term = i.cursors[0].curr.Term()
-	i.entry.count = i.cursors[0].curr.Count()
-	next, err := i.cursors[0].itr.Next()
-	if err != nil {
-		return nil, err
-	}
-	if next == nil {
-		// at end of this cursor, remove it
-		heap.Pop(i)
-	} else {
-		// modified heap, fix it
-		i.cursors[0].curr = next
-		heap.Fix(i, 0)
-	}
-	// look for any other entries with the exact same term
-	for len(i.cursors) > 0 && i.cursors[0].curr.Term() == i.entry.Term() {
-		i.entry.count += i.cursors[0].curr.Count()
-		next, err := i.cursors[0].itr.Next()
-		if err != nil {
-			return nil, err
-		}
-		if next == nil {
-			// at end of this cursor, remove it
-			heap.Pop(i)
-		} else {
-			// modified heap, fix it
-			i.cursors[0].curr = next
-			heap.Fix(i, 0)
-		}
-	}
-
-	return &i.entry, nil
+	_ = "STUB: not implemented"
+	return *new(segment.DictionaryEntry), nil
 }
 
-func (i *dictionary) Close() error {
-	return nil
-}
+// at end of this cursor, remove it
+
+// modified heap, fix it
+
+// look for any other entries with the exact same term
+
+// at end of this cursor, remove it
+
+// modified heap, fix it
+
+func (i *dictionary) Close() error { _ = "STUB: not implemented"; return nil }
 
 func (i *dictionary) Contains(key []byte) (bool, error) {
-	if len(i.cursors) == 0 {
-		return false, nil
-	}
-
-	for _, cursor := range i.cursors {
-		if found, _ := cursor.dict.Contains(key); found {
-			return true, nil
-		}
-	}
-
+	_ = "STUB: not implemented"
 	return false, nil
 }

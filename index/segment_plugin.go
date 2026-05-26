@@ -15,7 +15,6 @@
 package index
 
 import (
-	"fmt"
 	"io"
 	"sync"
 
@@ -32,41 +31,25 @@ type SegmentPlugin struct {
 }
 
 func supportedSegmentTypes(supportedSegmentPlugins map[string]map[uint32]*SegmentPlugin) (rv []string) {
-	for k := range supportedSegmentPlugins {
-		rv = append(rv, k)
-	}
-	return
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func supportedSegmentTypeVersions(supportedSegmentPlugins map[string]map[uint32]*SegmentPlugin, typ string) (
 	rv []uint32) {
-	for k := range supportedSegmentPlugins[typ] {
-		rv = append(rv, k)
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func loadSegmentPlugin(supportedSegmentPlugins map[string]map[uint32]*SegmentPlugin,
 	forcedSegmentType string, forcedSegmentVersion uint32) (*SegmentPlugin, error) {
-	if versions, ok := supportedSegmentPlugins[forcedSegmentType]; ok {
-		if segPlugin, ok := versions[forcedSegmentVersion]; ok {
-			return segPlugin, nil
-		}
-		return nil, fmt.Errorf(
-			"unsupported version %d for segment type: %s, supported: %v",
-			forcedSegmentVersion, forcedSegmentType,
-			supportedSegmentTypeVersions(supportedSegmentPlugins, forcedSegmentType))
-	}
-	return nil, fmt.Errorf("unsupported segment type: %s, supported: %v",
-		forcedSegmentType, supportedSegmentTypes(supportedSegmentPlugins))
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (s *Writer) newSegment(results []segment.Document) (*segmentWrapper, uint64, error) {
-	seg, count, err := s.segPlugin.New(results, s.config.NormCalc)
-	return &segmentWrapper{
-		Segment:    seg,
-		refCounter: noOpRefCounter{},
-	}, count, err
+	_ = "STUB: not implemented"
+	return nil, 0, nil
 }
 
 type segmentWrapper struct {
@@ -75,13 +58,9 @@ type segmentWrapper struct {
 	persisted bool
 }
 
-func (s segmentWrapper) Persisted() bool {
-	return s.persisted
-}
+func (s segmentWrapper) Persisted() bool { _ = "STUB: not implemented"; return false }
 
-func (s segmentWrapper) Close() error {
-	return s.DecRef()
-}
+func (s segmentWrapper) Close() error { _ = "STUB: not implemented"; return nil }
 
 type refCounter interface {
 	AddRef()
@@ -90,8 +69,8 @@ type refCounter interface {
 
 type noOpRefCounter struct{}
 
-func (noOpRefCounter) AddRef()       {}
-func (noOpRefCounter) DecRef() error { return nil }
+func (noOpRefCounter) AddRef()       { _ = "STUB: not implemented"; return }
+func (noOpRefCounter) DecRef() error { _ = "STUB: not implemented"; return nil }
 
 type closeOnLastRefCounter struct {
 	closer io.Closer
@@ -99,19 +78,6 @@ type closeOnLastRefCounter struct {
 	refs   int64
 }
 
-func (c *closeOnLastRefCounter) AddRef() {
-	c.m.Lock()
-	c.refs++
-	c.m.Unlock()
-}
+func (c *closeOnLastRefCounter) AddRef() { _ = "STUB: not implemented"; return }
 
-func (c *closeOnLastRefCounter) DecRef() error {
-	c.m.Lock()
-	c.refs--
-	var err error
-	if c.refs == 0 && c.closer != nil {
-		err = c.closer.Close()
-	}
-	c.m.Unlock()
-	return err
-}
+func (c *closeOnLastRefCounter) DecRef() error { _ = "STUB: not implemented"; return nil }

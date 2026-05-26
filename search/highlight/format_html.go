@@ -14,8 +14,6 @@
 
 package highlight
 
-import "html"
-
 const defaultHTMLHighlightBefore = "<mark>"
 const defaultHTMLHighlightAfter = "</mark>"
 
@@ -24,43 +22,26 @@ type HTMLFragmentFormatter struct {
 	after  string
 }
 
-func NewHTMLFragmentFormatter() *HTMLFragmentFormatter {
-	return NewHTMLFragmentFormatterTags(defaultHTMLHighlightBefore, defaultHTMLHighlightAfter)
-}
+func NewHTMLFragmentFormatter() *HTMLFragmentFormatter { _ = "STUB: not implemented"; return nil }
 
 func NewHTMLFragmentFormatterTags(before, after string) *HTMLFragmentFormatter {
-	return &HTMLFragmentFormatter{
-		before: before,
-		after:  after,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (a *HTMLFragmentFormatter) Format(f *Fragment, orderedTermLocations TermLocations) string {
-	rv := ""
-	curr := f.Start
-	for _, termLocation := range orderedTermLocations {
-		if termLocation == nil {
-			continue
-		}
-		if termLocation.Start < curr {
-			continue
-		}
-		if termLocation.End > f.End {
-			break
-		}
-		// add the stuff before this location
-		rv += html.EscapeString(string(f.Orig[curr:termLocation.Start]))
-		// start the <mark> tag
-		rv += a.before
-		// add the term itself
-		rv += html.EscapeString(string(f.Orig[termLocation.Start:termLocation.End]))
-		// end the <mark> tag
-		rv += a.after
-		// update current
-		curr = termLocation.End
-	}
-	// add any remaining text after the last token
-	rv += html.EscapeString(string(f.Orig[curr:f.End]))
-
-	return rv
+	_ = "STUB: not implemented"
+	return ""
 }
+
+// add the stuff before this location
+
+// start the <mark> tag
+
+// add the term itself
+
+// end the <mark> tag
+
+// update current
+
+// add any remaining text after the last token

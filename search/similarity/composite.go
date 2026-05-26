@@ -22,43 +22,19 @@ type CompositeSumScorer struct {
 	boost float64
 }
 
-func NewCompositeSumScorer() *CompositeSumScorer {
-	return &CompositeSumScorer{
-		boost: 1.0,
-	}
-}
+func NewCompositeSumScorer() *CompositeSumScorer { _ = "STUB: not implemented"; return nil }
 
 func NewCompositeSumScorerWithBoost(boost float64) *CompositeSumScorer {
-	return &CompositeSumScorer{
-		boost: boost,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *CompositeSumScorer) ScoreComposite(constituents []*search.DocumentMatch) float64 {
-	var rv float64
-	for _, constituent := range constituents {
-		rv += constituent.Score
-	}
-	return rv * c.boost
+	_ = "STUB: not implemented"
+	return 0
 }
 
 func (c *CompositeSumScorer) ExplainComposite(constituents []*search.DocumentMatch) *search.Explanation {
-	var sum float64
-	var children []*search.Explanation
-	for _, constituent := range constituents {
-		sum += constituent.Score
-		children = append(children, constituent.Explanation)
-	}
-	if c.boost == 1 {
-		return search.NewExplanation(sum,
-			"sum of:",
-			children...)
-	}
-
-	return search.NewExplanation(sum*c.boost,
-		"computed as boost * sum",
-		search.NewExplanation(c.boost, "boost"),
-		search.NewExplanation(sum,
-			"sum of:",
-			children...))
+	_ = "STUB: not implemented"
+	return nil
 }

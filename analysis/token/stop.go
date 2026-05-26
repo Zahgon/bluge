@@ -30,24 +30,11 @@ type StopTokensFilter struct {
 }
 
 func NewStopTokensFilter(stopTokens analysis.TokenMap) *StopTokensFilter {
-	return &StopTokensFilter{
-		stopTokens: stopTokens,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (f *StopTokensFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	var j, skipped int
-	for _, token := range input {
-		_, isStopToken := f.stopTokens[string(token.Term)]
-		if !isStopToken {
-			token.PositionIncr += skipped
-			skipped = 0
-			input[j] = token
-			j++
-		} else {
-			skipped += token.PositionIncr
-		}
-	}
-
-	return input[:j]
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }

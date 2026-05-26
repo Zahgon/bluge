@@ -15,8 +15,6 @@
 package en
 
 import (
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -32,21 +30,9 @@ const fullWidthApostrophe = '＇'
 type PossessiveFilter struct {
 }
 
-func NewPossessiveFilter() *PossessiveFilter {
-	return &PossessiveFilter{}
-}
+func NewPossessiveFilter() *PossessiveFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *PossessiveFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		lastRune, lastRuneSize := utf8.DecodeLastRune(token.Term)
-		if lastRune == 's' || lastRune == 'S' {
-			nextLastRune, nextLastRuneSize := utf8.DecodeLastRune(token.Term[:len(token.Term)-lastRuneSize])
-			if nextLastRune == rightSingleQuotationMark ||
-				nextLastRune == apostrophe ||
-				nextLastRune == fullWidthApostrophe {
-				token.Term = token.Term[:len(token.Term)-lastRuneSize-nextLastRuneSize]
-			}
-		}
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }

@@ -15,8 +15,6 @@
 package aggregations
 
 import (
-	"fmt"
-
 	"github.com/blugelabs/bluge/search"
 	"github.com/caio/go-tdigest"
 )
@@ -27,30 +25,20 @@ type QuantilesMetric struct {
 }
 
 func Quantiles(src search.NumericValuesSource) *QuantilesMetric {
-	return &QuantilesMetric{
-		src:         src,
-		compression: 100,
-	}
-}
-
-func (c *QuantilesMetric) SetCompression(compression float64) error {
-	if compression < 1 {
-		return fmt.Errorf("compression must be > 1")
-	}
-	c.compression = compression
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (c *QuantilesMetric) Fields() []string {
-	return c.src.Fields()
+func (c *QuantilesMetric) SetCompression(compression float64) error {
+	_ = "STUB: not implemented"
+	return nil
 }
 
+func (c *QuantilesMetric) Fields() []string { _ = "STUB: not implemented"; return nil }
+
 func (c *QuantilesMetric) Calculator() search.Calculator {
-	rv := &QuantilesCalculator{
-		src: c.src,
-	}
-	rv.tdigest, _ = tdigest.New(tdigest.Compression(c.compression))
-	return rv
+	_ = "STUB: not implemented"
+	return *new(search.Calculator)
 }
 
 type QuantilesCalculator struct {
@@ -59,24 +47,12 @@ type QuantilesCalculator struct {
 }
 
 func (c *QuantilesCalculator) Quantile(percent float64) (float64, error) {
-	if percent < 0 || percent > 1 {
-		return 0, fmt.Errorf("percent must be between 0 and 1")
-	}
-	return c.tdigest.Quantile(percent), nil
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
-func (c *QuantilesCalculator) Consume(d *search.DocumentMatch) {
-	for _, val := range c.src.Numbers(d) {
-		_ = c.tdigest.Add(val)
-	}
-}
+func (c *QuantilesCalculator) Consume(d *search.DocumentMatch) { _ = "STUB: not implemented"; return }
 
-func (c *QuantilesCalculator) Merge(other search.Calculator) {
-	if other, ok := other.(*QuantilesCalculator); ok {
-		_ = c.tdigest.Merge(other.tdigest)
-	}
-}
+func (c *QuantilesCalculator) Merge(other search.Calculator) { _ = "STUB: not implemented"; return }
 
-func (c *QuantilesCalculator) Finish() {
-
-}
+func (c *QuantilesCalculator) Finish() { _ = "STUB: not implemented"; return }

@@ -14,11 +14,6 @@
 
 package search
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type Explanation struct {
 	Value    float64        `json:"value"`
 	Message  string         `json:"message"`
@@ -26,28 +21,10 @@ type Explanation struct {
 }
 
 func NewExplanation(value float64, msg string, children ...*Explanation) *Explanation {
-	return &Explanation{
-		Value:    value,
-		Message:  msg,
-		Children: children,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (e *Explanation) String() string {
-	js, err := json.MarshalIndent(e, "", "  ")
-	if err != nil {
-		return fmt.Sprintf("error serializing explanation to json: %v", err)
-	}
-	return string(js)
-}
+func (e *Explanation) String() string { _ = "STUB: not implemented"; return "" }
 
-func (e *Explanation) Size() int {
-	sizeInBytes := reflectStaticSizeExplanation + sizeOfPtr +
-		len(e.Message)
-
-	for _, entry := range e.Children {
-		sizeInBytes += entry.Size()
-	}
-
-	return sizeInBytes
-}
+func (e *Explanation) Size() int { _ = "STUB: not implemented"; return 0 }

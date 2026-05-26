@@ -20,16 +20,13 @@ var staticCount = []float64{1}
 
 type countingSource struct{}
 
-func (*countingSource) Fields() []string {
-	return nil
-}
+func (*countingSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (*countingSource) Numbers(_ *search.DocumentMatch) []float64 {
-	return staticCount
+	_ = "STUB: not implemented"
+	return nil
 }
 
 var countSource = &countingSource{}
 
-func CountMatches() *SingleValueMetric {
-	return Sum(countSource)
-}
+func CountMatches() *SingleValueMetric { _ = "STUB: not implemented"; return nil }

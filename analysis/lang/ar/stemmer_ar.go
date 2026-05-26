@@ -15,8 +15,6 @@
 package ar
 
 import (
-	"bytes"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -45,63 +43,29 @@ var suffixes = [][]rune{
 
 type ArabicStemmerFilter struct{}
 
-func StemmerFilter() *ArabicStemmerFilter {
-	return &ArabicStemmerFilter{}
-}
+func StemmerFilter() *ArabicStemmerFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *ArabicStemmerFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		term := stem(token.Term)
-		token.Term = term
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
 func canStemPrefix(input, prefix []rune) bool {
+	_ = "STUB: not implemented"
 	// Wa- prefix requires at least 3 characters.
-	if len(prefix) == 1 && len(input) < 4 {
-		return false
-	}
-	// Other prefixes require only 2.
-	if len(input)-len(prefix) < 2 {
-		return false
-	}
-	for i := range prefix {
-		if prefix[i] != input[i] {
-			return false
-		}
-	}
-	return true
+	return false
 }
+
+// Other prefixes require only 2.
 
 func canStemSuffix(input, suffix []rune) bool {
+	_ = "STUB: not implemented"
 	// All suffixes require at least 2 characters after stemming.
-	if len(input)-len(suffix) < 2 {
-		return false
-	}
-	stemEnd := len(input) - len(suffix)
-	for i := range suffix {
-		if suffix[i] != input[stemEnd+i] {
-			return false
-		}
-	}
-	return true
+	return false
 }
 
-func stem(input []byte) []byte {
-	runes := bytes.Runes(input)
-	// Strip a single prefix.
-	for _, p := range prefixes {
-		if canStemPrefix(runes, p) {
-			runes = runes[len(p):]
-			break
-		}
-	}
-	// Strip off multiple suffixes, in their order in the suffixes array.
-	for _, s := range suffixes {
-		if canStemSuffix(runes, s) {
-			runes = runes[:len(runes)-len(s)]
-		}
-	}
-	return analysis.BuildTermFromRunes(runes)
-}
+func stem(input []byte) []byte { _ = "STUB: not implemented"; return nil }
+
+// Strip a single prefix.
+
+// Strip off multiple suffixes, in their order in the suffixes array.

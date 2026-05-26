@@ -16,15 +16,6 @@ package analyzer
 
 import (
 	"github.com/blugelabs/bluge/analysis"
-	"github.com/blugelabs/bluge/analysis/token"
-	"github.com/blugelabs/bluge/analysis/tokenizer"
 )
 
-func NewSimpleAnalyzer() *analysis.Analyzer {
-	return &analysis.Analyzer{
-		Tokenizer: tokenizer.NewLetterTokenizer(),
-		TokenFilters: []analysis.TokenFilter{
-			token.NewLowerCaseFilter(),
-		},
-	}
-}
+func NewSimpleAnalyzer() *analysis.Analyzer { _ = "STUB: not implemented"; return nil }

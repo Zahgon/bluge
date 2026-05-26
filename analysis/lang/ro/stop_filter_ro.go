@@ -18,6 +18,4 @@ import (
 	"github.com/blugelabs/bluge/analysis/token"
 )
 
-func StopWordsFilter() *token.StopTokensFilter {
-	return token.NewStopTokensFilter(StopWords())
-}
+func StopWordsFilter() *token.StopTokensFilter { _ = "STUB: not implemented"; return nil }

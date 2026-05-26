@@ -14,14 +14,9 @@
 
 package highlight
 
-func NewANSIHighlighter() *SimpleHighlighter {
-	fragmenter := NewSimpleFragmenter()
-	formatter := NewANSIFragmentFormatter()
-	return NewSimpleHighlighter(fragmenter, formatter, DefaultSeparator)
-}
+func NewANSIHighlighter() *SimpleHighlighter { _ = "STUB: not implemented"; return nil }
 
 func NewANSIHighlighterColor(color string) *SimpleHighlighter {
-	fragmenter := NewSimpleFragmenter()
-	formatter := NewANSIFragmentFormatterColor(color)
-	return NewSimpleHighlighter(fragmenter, formatter, DefaultSeparator)
+	_ = "STUB: not implemented"
+	return nil
 }

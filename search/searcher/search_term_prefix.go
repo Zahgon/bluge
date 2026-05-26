@@ -21,31 +21,7 @@ import (
 func NewTermPrefixSearcher(indexReader search.Reader, prefix, field string,
 	boost float64, scorer search.Scorer, compScorer search.CompositeScorer,
 	options search.SearcherOptions) (search.Searcher, error) {
+	_ = "STUB: not implemented"
 	// find the terms with this prefix
-	kBeg := []byte(prefix)
-	kEnd := incrementBytes(kBeg)
-	fieldDict, err := indexReader.DictionaryIterator(field, nil, kBeg, kEnd)
-	if err != nil {
-		return nil, err
-	}
-	defer func() {
-		if cerr := fieldDict.Close(); cerr != nil && err == nil {
-			err = cerr
-		}
-	}()
-
-	var terms []string
-	tfd, err := fieldDict.Next()
-	for err == nil && tfd != nil {
-		terms = append(terms, tfd.Term())
-		if tooManyClauses(len(terms)) {
-			return nil, tooManyClausesErr(field, len(terms))
-		}
-		tfd, err = fieldDict.Next()
-	}
-	if err != nil {
-		return nil, err
-	}
-
-	return NewMultiTermSearcher(indexReader, terms, field, boost, scorer, compScorer, options, true)
+	return *new(search.Searcher), nil
 }

@@ -15,123 +15,59 @@
 package ckb
 
 import (
-	"bytes"
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type SoraniStemmerFilter struct {
 }
 
-func StemmerFilter() *SoraniStemmerFilter {
-	return &SoraniStemmerFilter{}
-}
+func StemmerFilter() *SoraniStemmerFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *SoraniStemmerFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		// if not protected keyword, stem it
-		if !token.KeyWord {
-			stemmed := stem(token.Term)
-			token.Term = stemmed
-		}
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func stem(input []byte) []byte {
-	inputLen := utf8.RuneCount(input)
+// if not protected keyword, stem it
 
-	// postposition
-	if inputLen > 5 && bytes.HasSuffix(input, []byte("دا")) {
-		input = truncateRunes(input, 2)
-		inputLen = utf8.RuneCount(input)
-	} else if inputLen > 4 && bytes.HasSuffix(input, []byte("نا")) {
-		input = truncateRunes(input, 1)
-		inputLen = utf8.RuneCount(input)
-	} else if inputLen > 6 && bytes.HasSuffix(input, []byte("ەوە")) {
-		input = truncateRunes(input, 3)
-		inputLen = utf8.RuneCount(input)
-	}
+func stem(input []byte) []byte { _ = "STUB: not implemented"; return nil }
 
-	// possessive pronoun
-	if inputLen > 6 &&
-		(bytes.HasSuffix(input, []byte("مان")) ||
-			bytes.HasSuffix(input, []byte("یان")) ||
-			bytes.HasSuffix(input, []byte("تان"))) {
-		input = truncateRunes(input, 3)
-		inputLen = utf8.RuneCount(input)
-	}
+// postposition
 
-	// indefinite singular ezafe
-	if inputLen > 6 && bytes.HasSuffix(input, []byte("ێکی")) {
-		return truncateRunes(input, 3)
-	} else if inputLen > 7 && bytes.HasSuffix(input, []byte("یەکی")) {
-		return truncateRunes(input, 4)
-	}
+// possessive pronoun
 
-	if inputLen > 5 && bytes.HasSuffix(input, []byte("ێک")) {
-		// indefinite singular
-		return truncateRunes(input, 2)
-	} else if inputLen > 6 && bytes.HasSuffix(input, []byte("یەک")) {
-		// indefinite singular
-		return truncateRunes(input, 3)
-	} else if inputLen > 6 && bytes.HasSuffix(input, []byte("ەکە")) {
-		// definite singular
-		return truncateRunes(input, 3)
-	} else if inputLen > 5 && bytes.HasSuffix(input, []byte("کە")) {
-		// definite singular
-		return truncateRunes(input, 2)
-	} else if inputLen > 7 && bytes.HasSuffix(input, []byte("ەکان")) {
-		// definite plural
-		return truncateRunes(input, 4)
-	} else if inputLen > 6 && bytes.HasSuffix(input, []byte("کان")) {
-		// definite plural
-		return truncateRunes(input, 3)
-	} else if inputLen > 7 && bytes.HasSuffix(input, []byte("یانی")) {
-		// indefinite plural ezafe
-		return truncateRunes(input, 4)
-	} else if inputLen > 6 && bytes.HasSuffix(input, []byte("انی")) {
-		// indefinite plural ezafe
-		return truncateRunes(input, 3)
-	} else if inputLen > 6 && bytes.HasSuffix(input, []byte("یان")) {
-		// indefinite plural
-		return truncateRunes(input, 3)
-	} else if inputLen > 5 && bytes.HasSuffix(input, []byte("ان")) {
-		// indefinite plural
-		return truncateRunes(input, 2)
-	} else if inputLen > 7 && bytes.HasSuffix(input, []byte("یانە")) {
-		// demonstrative plural
-		return truncateRunes(input, 4)
-	} else if inputLen > 6 && bytes.HasSuffix(input, []byte("انە")) {
-		// demonstrative plural
-		return truncateRunes(input, 3)
-	} else if inputLen > 5 && (bytes.HasSuffix(input, []byte("ایە")) || bytes.HasSuffix(input, []byte("ەیە"))) {
-		// demonstrative singular
-		return truncateRunes(input, 2)
-	} else if inputLen > 4 && bytes.HasSuffix(input, []byte("ە")) {
-		// demonstrative singular
-		return truncateRunes(input, 1)
-	} else if inputLen > 4 && bytes.HasSuffix(input, []byte("ی")) {
-		// absolute singular ezafe
-		return truncateRunes(input, 1)
-	}
-	return input
-}
+// indefinite singular ezafe
 
-func truncateRunes(input []byte, num int) []byte {
-	runes := bytes.Runes(input)
-	runes = runes[:len(runes)-num]
-	out := buildTermFromRunes(runes)
-	return out
-}
+// indefinite singular
 
-func buildTermFromRunes(runes []rune) []byte {
-	rv := make([]byte, 0, len(runes)*4)
-	for _, r := range runes {
-		runeBytes := make([]byte, utf8.RuneLen(r))
-		utf8.EncodeRune(runeBytes, r)
-		rv = append(rv, runeBytes...)
-	}
-	return rv
-}
+// indefinite singular
+
+// definite singular
+
+// definite singular
+
+// definite plural
+
+// definite plural
+
+// indefinite plural ezafe
+
+// indefinite plural ezafe
+
+// indefinite plural
+
+// indefinite plural
+
+// demonstrative plural
+
+// demonstrative plural
+
+// demonstrative singular
+
+// demonstrative singular
+
+// absolute singular ezafe
+
+func truncateRunes(input []byte, num int) []byte { _ = "STUB: not implemented"; return nil }
+
+func buildTermFromRunes(runes []rune) []byte { _ = "STUB: not implemented"; return nil }

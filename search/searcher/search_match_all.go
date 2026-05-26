@@ -28,85 +28,39 @@ type MatchAllSearcher struct {
 
 func NewMatchAllSearcher(indexReader search.Reader, boost float64, scorer search.Scorer,
 	options search.SearcherOptions) (*MatchAllSearcher, error) {
-	reader, err := indexReader.PostingsIterator(nil, "",
-		false, false, false)
-	if err != nil {
-		return nil, err
-	}
-	return &MatchAllSearcher{
-		indexReader: indexReader,
-		reader:      reader,
-		scorer:      scorer,
-		options:     options,
-	}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (s *MatchAllSearcher) Size() int {
-	return reflectStaticSizeMatchAllSearcher + sizeOfPtr +
-		s.reader.Size()
-}
+func (s *MatchAllSearcher) Size() int { _ = "STUB: not implemented"; return 0 }
 
-func (s *MatchAllSearcher) Count() uint64 {
-	return s.reader.Count()
-}
+func (s *MatchAllSearcher) Count() uint64 { _ = "STUB: not implemented"; return 0 }
 
 func (s *MatchAllSearcher) Next(ctx *search.Context) (*search.DocumentMatch, error) {
-	tfd, err := s.reader.Next()
-	if err != nil {
-		return nil, err
-	}
-
-	if tfd == nil {
-		return nil, nil
-	}
-
-	// score match
-	docMatch := s.buildDocumentMatch(ctx, tfd)
-
-	// return doc match
-	return docMatch, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
+// score match
+
+// return doc match
 
 func (s *MatchAllSearcher) Advance(ctx *search.Context, number uint64) (*search.DocumentMatch, error) {
-	tfd, err := s.reader.Advance(number)
-	if err != nil {
-		return nil, err
-	}
-
-	if tfd == nil {
-		return nil, nil
-	}
-
-	// score match
-	docMatch := s.buildDocumentMatch(ctx, tfd)
-
-	// return doc match
-	return docMatch, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (s *MatchAllSearcher) Close() error {
-	return s.reader.Close()
-}
+// score match
 
-func (s *MatchAllSearcher) Min() int {
-	return 0
-}
+// return doc match
 
-func (s *MatchAllSearcher) DocumentMatchPoolSize() int {
-	return 1
-}
+func (s *MatchAllSearcher) Close() error { _ = "STUB: not implemented"; return nil }
+
+func (s *MatchAllSearcher) Min() int { _ = "STUB: not implemented"; return 0 }
+
+func (s *MatchAllSearcher) DocumentMatchPoolSize() int { _ = "STUB: not implemented"; return 0 }
 
 func (s *MatchAllSearcher) buildDocumentMatch(ctx *search.Context, termMatch segment.Posting) *search.DocumentMatch {
-	rv := ctx.DocumentMatchPool.Get()
-	rv.SetReader(s.indexReader)
-	rv.Number = termMatch.Number()
-
-	if s.options.Explain {
-		rv.Explanation = s.scorer.Explain(termMatch.Frequency(), termMatch.Norm())
-		rv.Score = rv.Explanation.Value
-	} else {
-		rv.Score = s.scorer.Score(termMatch.Frequency(), termMatch.Norm())
-	}
-
-	return rv
+	_ = "STUB: not implemented"
+	return nil
 }

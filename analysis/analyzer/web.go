@@ -16,17 +16,6 @@ package analyzer
 
 import (
 	"github.com/blugelabs/bluge/analysis"
-	"github.com/blugelabs/bluge/analysis/lang/en"
-	"github.com/blugelabs/bluge/analysis/token"
-	"github.com/blugelabs/bluge/analysis/tokenizer"
 )
 
-func NewWebAnalyzer() *analysis.Analyzer {
-	return &analysis.Analyzer{
-		Tokenizer: tokenizer.NewWebTokenizer(),
-		TokenFilters: []analysis.TokenFilter{
-			token.NewLowerCaseFilter(),
-			en.StopWordsFilter(),
-		},
-	}
-}
+func NewWebAnalyzer() *analysis.Analyzer { _ = "STUB: not implemented"; return nil }

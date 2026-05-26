@@ -14,14 +14,6 @@
 
 package tokenizer
 
-import (
-	"unicode"
-)
+func NewWhitespaceTokenizer() *CharacterTokenizer { _ = "STUB: not implemented"; return nil }
 
-func NewWhitespaceTokenizer() *CharacterTokenizer {
-	return NewCharacterTokenizer(notSpace)
-}
-
-func notSpace(r rune) bool {
-	return !unicode.IsSpace(r)
-}
+func notSpace(r rune) bool { _ = "STUB: not implemented"; return false }

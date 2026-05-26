@@ -24,24 +24,9 @@ const initialMapFactor = 4
 // a term. Tokens whose term appears in a preceding token are dropped.
 type UniqueTermFilter struct{}
 
-func NewUniqueTermFilter() *UniqueTermFilter {
-	return &UniqueTermFilter{}
-}
+func NewUniqueTermFilter() *UniqueTermFilter { _ = "STUB: not implemented"; return nil }
 
 func (f *UniqueTermFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	encounteredTerms := make(map[string]struct{}, len(input)/initialMapFactor)
-	var j, skipped int
-	for _, token := range input {
-		term := string(token.Term)
-		if _, ok := encounteredTerms[term]; ok {
-			skipped += token.PositionIncr
-			continue
-		}
-		token.PositionIncr += skipped
-		skipped = 0
-		encounteredTerms[term] = struct{}{}
-		input[j] = token
-		j++
-	}
-	return input[:j]
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }

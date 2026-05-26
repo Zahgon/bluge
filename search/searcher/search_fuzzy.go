@@ -16,11 +16,9 @@ package searcher
 
 import (
 	"fmt"
-	"unicode/utf8"
 
 	segment "github.com/blugelabs/bluge_segment_api"
 
-	"github.com/blevesearch/vellum"
 	"github.com/blevesearch/vellum/levenshtein"
 	"github.com/blugelabs/bluge/search"
 )
@@ -45,105 +43,33 @@ var MaxFuzziness = 2
 func NewFuzzySearcher(indexReader search.Reader, term string,
 	prefix, fuzziness int, field string, boost float64, scorer search.Scorer,
 	compScorer search.CompositeScorer, options search.SearcherOptions) (search.Searcher, error) {
-	if fuzziness > MaxFuzziness {
-		return nil, fmt.Errorf("fuzziness exceeds max (%d)", MaxFuzziness)
-	}
-
-	if fuzziness < 0 {
-		return nil, fmt.Errorf("invalid fuzziness, negative")
-	}
-
-	// Note: we don't byte slice the term for a prefix because of runes.
-	prefixTerm := ""
-	for i, r := range term {
-		if i < prefix {
-			prefixTerm += string(r)
-		} else {
-			break
-		}
-	}
-	candidateTerms, termBoosts, err := findFuzzyCandidateTerms(indexReader, term, fuzziness,
-		field, prefixTerm)
-	if err != nil {
-		return nil, err
-	}
-
-	return NewMultiTermSearcherIndividualBoost(indexReader, candidateTerms, termBoosts, field,
-		boost, scorer, compScorer, options, true)
+	_ = "STUB: not implemented"
+	return *new(search.Searcher), nil
 }
+
+// Note: we don't byte slice the term for a prefix because of runes.
 
 func findFuzzyCandidateTerms(indexReader search.Reader, term string,
 	fuzziness int, field, prefixTerm string) (terms []string, boosts []float64, err error) {
-	automatons, err := getLevAutomatons(term, fuzziness)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var prefixBeg, prefixEnd []byte
-	if prefixTerm != "" {
-		prefixBeg = []byte(prefixTerm)
-		prefixEnd = incrementBytes(prefixBeg)
-	}
-
-	fieldDict, err := indexReader.DictionaryIterator(field, automatons[0], prefixBeg, prefixEnd)
-	if err != nil {
-		return nil, nil, err
-	}
-	defer func() {
-		if cerr := fieldDict.Close(); cerr != nil && err == nil {
-			err = cerr
-		}
-	}()
-
-	termLen := utf8.RuneCountInString(term)
-
-	tfd, err := fieldDict.Next()
-	for err == nil && tfd != nil {
-		terms = append(terms, tfd.Term())
-		if tooManyClauses(len(terms)) {
-			return nil, nil, tooManyClausesErr(field, len(terms))
-		}
-		// compute actual edit distance for this term
-		boost := 1.0
-		if tfd.Term() != term {
-			boost = boostFromDistance(fuzziness, automatons, tfd.Term(), termLen)
-		}
-		boosts = append(boosts, boost)
-		tfd, err = fieldDict.Next()
-	}
-	return terms, boosts, err
+	_ = "STUB: not implemented"
+	return nil, nil, nil
 }
+
+// compute actual edit distance for this term
 
 func boostFromDistance(fuzziness int, automatons []segment.Automaton, dictTerm string, searchTermLen int) float64 {
-	termEditDistance := fuzziness // start assuming it is fuzziness of automaton that found it
-	for i := 1; i < len(automatons); i++ {
-		if vellum.AutomatonContains(automatons[i], []byte(dictTerm)) {
-			termEditDistance--
-		}
-	}
-	minTermLen := searchTermLen
-	thisTermLen := utf8.RuneCountInString(dictTerm)
-	if thisTermLen < minTermLen {
-		minTermLen = thisTermLen
-	}
-	return 1.0 - (float64(termEditDistance) / float64(minTermLen))
+	_ = "STUB: not implemented"
+	return 0
 }
 
+// start assuming it is fuzziness of automaton that found it
+
 func getLevAutomaton(term string, fuzziness int) (segment.Automaton, error) {
-	if levAutomatonBuilder, ok := levAutomatonBuilders[fuzziness]; ok {
-		return levAutomatonBuilder.BuildDfa(term, uint8(fuzziness))
-	}
-	return nil, fmt.Errorf("unsupported fuzziness: %d", fuzziness)
+	_ = "STUB: not implemented"
+	return *new(segment.Automaton), nil
 }
 
 func getLevAutomatons(term string, maxFuzziness int) (rv []segment.Automaton, err error) {
-	for fuzziness := maxFuzziness; fuzziness > 0; fuzziness-- {
-		var levAutomaton segment.Automaton
-		levAutomaton, err = getLevAutomaton(term, fuzziness)
-		if err != nil {
-			return nil, err
-		}
-		rv = append(rv, levAutomaton)
-	}
-	return rv, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }

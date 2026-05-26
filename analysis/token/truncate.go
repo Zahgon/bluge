@@ -15,8 +15,6 @@
 package token
 
 import (
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -24,18 +22,9 @@ type TruncateTokenFilter struct {
 	length int
 }
 
-func NewTruncateTokenFilter(length int) *TruncateTokenFilter {
-	return &TruncateTokenFilter{
-		length: length,
-	}
-}
+func NewTruncateTokenFilter(length int) *TruncateTokenFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *TruncateTokenFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		wordLen := utf8.RuneCount(token.Term)
-		if wordLen > s.length {
-			token.Term = analysis.TruncateRunes(token.Term, wordLen-s.length)
-		}
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }

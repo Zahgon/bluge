@@ -26,22 +26,11 @@ type SimpleFragmentScorer struct {
 }
 
 func NewFragmentScorer(tlm search.TermLocationMap) *SimpleFragmentScorer {
-	return &SimpleFragmentScorer{
-		tlm: tlm,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (s *SimpleFragmentScorer) Score(f *Fragment) {
-	score := 0.0
-	for _, locations := range s.tlm {
-		for _, location := range locations {
-			if location.Start >= f.Start && location.End <= f.End {
-				score += 1.0
-				// once we find a term in the fragment
-				// don't care about additional matches
-				break
-			}
-		}
-	}
-	f.Score = score
-}
+func (s *SimpleFragmentScorer) Score(f *Fragment) { _ = "STUB: not implemented"; return }
+
+// once we find a term in the fragment
+// don't care about additional matches

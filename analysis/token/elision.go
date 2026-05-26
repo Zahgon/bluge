@@ -15,8 +15,6 @@
 package token
 
 import (
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -28,27 +26,13 @@ type ElisionFilter struct {
 }
 
 func NewElisionFilter(articles analysis.TokenMap) *ElisionFilter {
-	return &ElisionFilter{
-		articles: articles,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (s *ElisionFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		term := token.Term
-		for i := 0; i < len(term); {
-			r, size := utf8.DecodeRune(term[i:])
-			if r == Apostrophe || r == RightSingleQuotationMark {
-				// see if the prefix matches one of the articles
-				prefix := term[0:i]
-				_, articleMatch := s.articles[string(prefix)]
-				if articleMatch {
-					token.Term = term[i+size:]
-					break
-				}
-			}
-			i += size
-		}
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
+
+// see if the prefix matches one of the articles

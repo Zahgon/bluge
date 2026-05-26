@@ -22,56 +22,32 @@ type collectStoreSlice struct {
 }
 
 func newStoreSlice(capacity int, compare collectorCompare) *collectStoreSlice {
-	rv := &collectStoreSlice{
-		slice:   make(search.DocumentMatchCollection, 0, capacity),
-		compare: compare,
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *collectStoreSlice) AddNotExceedingSize(doc *search.DocumentMatch,
 	size int) *search.DocumentMatch {
-	c.add(doc)
-	if c.len() > size {
-		return c.removeLast()
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (c *collectStoreSlice) add(doc *search.DocumentMatch) {
+	_ = "STUB: not implemented"
 	// find where to insert, starting at end (lowest)
-	i := len(c.slice)
-	for ; i > 0; i-- {
-		cmp := c.compare(doc, c.slice[i-1])
-		if cmp >= 0 {
-			break
-		}
-	}
-	// insert at i
-	c.slice = append(c.slice, nil)
-	copy(c.slice[i+1:], c.slice[i:])
-	c.slice[i] = doc
+	return
 }
 
+// insert at i
+
 func (c *collectStoreSlice) removeLast() *search.DocumentMatch {
-	var rv *search.DocumentMatch
-	rv, c.slice = c.slice[len(c.slice)-1], c.slice[:len(c.slice)-1]
-	return rv
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *collectStoreSlice) Final(skip int, fixup collectorFixup) (search.DocumentMatchCollection, error) {
-	for i := skip; i < len(c.slice); i++ {
-		err := fixup(c.slice[i])
-		if err != nil {
-			return nil, err
-		}
-	}
-	if skip <= len(c.slice) {
-		return c.slice[skip:], nil
-	}
-	return search.DocumentMatchCollection{}, nil
+	_ = "STUB: not implemented"
+	return *new(search.DocumentMatchCollection), nil
 }
 
-func (c *collectStoreSlice) len() int {
-	return len(c.slice)
-}
+func (c *collectStoreSlice) len() int { _ = "STUB: not implemented"; return 0 }

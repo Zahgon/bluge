@@ -15,43 +15,21 @@
 package cjk
 
 import (
-	"bytes"
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type WidthFilter struct{}
 
-func NewWidthFilter() *WidthFilter {
-	return &WidthFilter{}
-}
+func NewWidthFilter() *WidthFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *WidthFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		runeCount := utf8.RuneCount(token.Term)
-		runes := bytes.Runes(token.Term)
-		for i := 0; i < runeCount; i++ {
-			ch := runes[i]
-			if ch >= 0xFF01 && ch <= 0xFF5E {
-				// fullwidth ASCII variants
-				runes[i] -= 0xFEE0
-			} else if ch >= 0xFF65 && ch <= 0xFF9F {
-				// halfwidth Katakana variants
-				if (ch == 0xFF9E || ch == 0xFF9F) && i > 0 && combine(runes, i, ch) {
-					runes = analysis.DeleteRune(runes, i)
-					i--
-					runeCount = len(runes)
-				} else {
-					runes[i] = kanaNorm[ch-0xFF65]
-				}
-			}
-		}
-		token.Term = analysis.BuildTermFromRunes(runes)
-	}
-
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
+
+// fullwidth ASCII variants
+
+// halfwidth Katakana variants
 
 var kanaNorm = []rune{
 	0x30fb, 0x30f2, 0x30a1, 0x30a3, 0x30a5, 0x30a7, 0x30a9, 0x30e3, 0x30e5,
@@ -76,15 +54,4 @@ var kanaCombineHalfVoiced = []rune{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }
 
-func combine(text []rune, pos int, r rune) bool {
-	prev := text[pos-1]
-	if prev >= 0x30A6 && prev <= 0x30FD {
-		if r == 0xFF9F {
-			text[pos-1] += kanaCombineHalfVoiced[prev-0x30A6]
-		} else {
-			text[pos-1] += kanaCombineVoiced[prev-0x30A6]
-		}
-		return text[pos-1] != prev
-	}
-	return false
-}
+func combine(text []rune, pos int, r rune) bool { _ = "STUB: not implemented"; return false }

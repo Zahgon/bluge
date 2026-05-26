@@ -25,17 +25,9 @@ type Aggregation interface {
 
 type Aggregations map[string]Aggregation
 
-func (a Aggregations) Add(name string, aggregation Aggregation) {
-	a[name] = aggregation
-}
+func (a Aggregations) Add(name string, aggregation Aggregation) { _ = "STUB: not implemented"; return }
 
-func (a Aggregations) Fields() []string {
-	var rv []string
-	for _, aggregation := range a {
-		rv = append(rv, aggregation.Fields()...)
-	}
-	return rv
-}
+func (a Aggregations) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 type Calculator interface {
 	Consume(*DocumentMatch)
@@ -64,82 +56,29 @@ type Bucket struct {
 }
 
 func NewBucket(name string, aggregations map[string]Aggregation) *Bucket {
-	rv := &Bucket{
-		name:         name,
-		aggregations: make(map[string]Calculator),
-	}
-	for name, agg := range aggregations {
-		rv.aggregations[name] = agg.Calculator()
-	}
-	return rv
-}
-
-func (b *Bucket) Merge(other *Bucket) {
-	for otherAggName, otherCalculator := range other.aggregations {
-		if thisCalculator, ok := b.aggregations[otherAggName]; ok {
-			thisCalculator.Merge(otherCalculator)
-		} else {
-			b.aggregations[otherAggName] = otherCalculator
-		}
-	}
-}
-
-func (b *Bucket) Name() string {
-	return b.name
-}
-
-func (b *Bucket) Consume(d *DocumentMatch) {
-	for _, aggCalc := range b.aggregations {
-		aggCalc.Consume(d)
-	}
-}
-
-func (b *Bucket) Finish() {
-	for _, aggCalc := range b.aggregations {
-		aggCalc.Finish()
-	}
-}
-
-func (b *Bucket) Aggregations() map[string]Calculator {
-	return b.aggregations
-}
-
-func (b *Bucket) Count() uint64 {
-	if countAgg, ok := b.aggregations["count"]; ok {
-		if countCalc, ok := countAgg.(MetricCalculator); ok {
-			return uint64(countCalc.Value())
-		}
-	}
-	return 0
-}
-
-func (b *Bucket) Duration() time.Duration {
-	if durationAgg, ok := b.aggregations["duration"]; ok {
-		if durationCalc, ok := durationAgg.(DurationCalculator); ok {
-			return durationCalc.Duration()
-		}
-	}
-	return 0
-}
-
-func (b *Bucket) Metric(name string) float64 {
-	if agg, ok := b.aggregations[name]; ok {
-		if calc, ok := agg.(MetricCalculator); ok {
-			return calc.Value()
-		}
-	}
-	return 0
-}
-
-func (b *Bucket) Buckets(name string) []*Bucket {
-	if agg, ok := b.aggregations[name]; ok {
-		if calc, ok := agg.(BucketCalculator); ok {
-			return calc.Buckets()
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
+func (b *Bucket) Merge(other *Bucket) { _ = "STUB: not implemented"; return }
+
+func (b *Bucket) Name() string { _ = "STUB: not implemented"; return "" }
+
+func (b *Bucket) Consume(d *DocumentMatch) { _ = "STUB: not implemented"; return }
+
+func (b *Bucket) Finish() { _ = "STUB: not implemented"; return }
+
+func (b *Bucket) Aggregations() map[string]Calculator { _ = "STUB: not implemented"; return nil }
+
+func (b *Bucket) Count() uint64 { _ = "STUB: not implemented"; return 0 }
+
+func (b *Bucket) Duration() time.Duration { _ = "STUB: not implemented"; return *new(time.Duration) }
+
+func (b *Bucket) Metric(name string) float64 { _ = "STUB: not implemented"; return 0 }
+
+func (b *Bucket) Buckets(name string) []*Bucket { _ = "STUB: not implemented"; return nil }
+
 func (b *Bucket) Aggregation(name string) Calculator {
-	return b.aggregations[name]
+	_ = "STUB: not implemented"
+	return *new(Calculator)
 }

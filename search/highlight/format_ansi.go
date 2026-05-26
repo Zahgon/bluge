@@ -20,45 +20,29 @@ type ANSIFragmentFormatter struct {
 	color string
 }
 
-func NewANSIFragmentFormatter() *ANSIFragmentFormatter {
-	return NewANSIFragmentFormatterColor(defaultAnsiHighlight)
-}
+func NewANSIFragmentFormatter() *ANSIFragmentFormatter { _ = "STUB: not implemented"; return nil }
 
 func NewANSIFragmentFormatterColor(color string) *ANSIFragmentFormatter {
-	return &ANSIFragmentFormatter{
-		color: color,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (a *ANSIFragmentFormatter) Format(f *Fragment, orderedTermLocations TermLocations) string {
-	rv := ""
-	curr := f.Start
-	for _, termLocation := range orderedTermLocations {
-		if termLocation == nil {
-			continue
-		}
-		if termLocation.Start < curr {
-			continue
-		}
-		if termLocation.End > f.End {
-			break
-		}
-		// add the stuff before this location
-		rv += string(f.Orig[curr:termLocation.Start])
-		// add the color
-		rv += a.color
-		// add the term itself
-		rv += string(f.Orig[termLocation.Start:termLocation.End])
-		// reset the color
-		rv += Reset
-		// update current
-		curr = termLocation.End
-	}
-	// add any remaining text after the last token
-	rv += string(f.Orig[curr:f.End])
-
-	return rv
+	_ = "STUB: not implemented"
+	return ""
 }
+
+// add the stuff before this location
+
+// add the color
+
+// add the term itself
+
+// reset the color
+
+// update current
+
+// add any remaining text after the last token
 
 // ANSI color control escape sequences.
 // Shamelessly copied from https://github.com/sqp/godock/blob/master/libs/log/colors.go

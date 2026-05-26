@@ -15,7 +15,6 @@
 package aggregations
 
 import (
-	"fmt"
 	"time"
 
 	"github.com/blugelabs/bluge/search"
@@ -28,44 +27,25 @@ type DateRangeAggregation struct {
 }
 
 func DateRanges(src search.DateValuesSource) *DateRangeAggregation {
-	return &DateRangeAggregation{
-		src: src,
-		aggregations: map[string]search.Aggregation{
-			"count": CountMatches(),
-		},
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (a *DateRangeAggregation) Fields() []string {
-	return a.src.Fields()
-}
+func (a *DateRangeAggregation) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (a *DateRangeAggregation) AddRange(rang *DateRange) *DateRangeAggregation {
-	a.ranges = append(a.ranges, rang)
-	return a
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (a *DateRangeAggregation) AddAggregation(name string, agg search.Aggregation) *DateRangeAggregation {
-	a.aggregations[name] = agg
-	return a
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (a *DateRangeAggregation) Calculator() search.Calculator {
-	rv := &DateRangeCalculator{
-		src:    a.src,
-		ranges: a.ranges,
-	}
-
-	for _, rang := range a.ranges {
-		bucketName := rang.name
-		if bucketName == "" {
-			bucketName = fmt.Sprintf("[%s,%s)", rang.start.Format(time.RFC3339), rang.end.Format(time.RFC3339))
-		}
-		newBucket := search.NewBucket(bucketName, a.aggregations)
-		rv.bucketCalculators = append(rv.bucketCalculators, newBucket)
-	}
-
-	return rv
+	_ = "STUB: not implemented"
+	return *new(search.Calculator)
 }
 
 type DateRangeCalculator struct {
@@ -74,39 +54,13 @@ type DateRangeCalculator struct {
 	bucketCalculators []*search.Bucket
 }
 
-func (b *DateRangeCalculator) Consume(d *search.DocumentMatch) {
-	for _, val := range b.src.Dates(d) {
-		for i, rang := range b.ranges {
-			if !rang.start.IsZero() && val.Before(rang.start) {
-				continue
-			}
-			if !rang.end.IsZero() && (val.Equal(rang.end) || val.After(rang.end)) {
-				continue
-			}
-			b.bucketCalculators[i].Consume(d)
-		}
-	}
-}
+func (b *DateRangeCalculator) Consume(d *search.DocumentMatch) { _ = "STUB: not implemented"; return }
 
-func (b *DateRangeCalculator) Merge(other search.Calculator) {
-	if other, ok := other.(*DateRangeCalculator); ok {
-		if len(b.bucketCalculators) == len(other.bucketCalculators) {
-			for i := range b.bucketCalculators {
-				b.bucketCalculators[i].Merge(other.bucketCalculators[i])
-			}
-		}
-	}
-}
+func (b *DateRangeCalculator) Merge(other search.Calculator) { _ = "STUB: not implemented"; return }
 
-func (b *DateRangeCalculator) Finish() {
-	for _, rang := range b.bucketCalculators {
-		rang.Finish()
-	}
-}
+func (b *DateRangeCalculator) Finish() { _ = "STUB: not implemented"; return }
 
-func (b *DateRangeCalculator) Buckets() []*search.Bucket {
-	return b.bucketCalculators
-}
+func (b *DateRangeCalculator) Buckets() []*search.Bucket { _ = "STUB: not implemented"; return nil }
 
 type DateRange struct {
 	name  string
@@ -114,17 +68,9 @@ type DateRange struct {
 	end   time.Time
 }
 
-func NewDateRange(start, end time.Time) *DateRange {
-	return &DateRange{
-		start: start,
-		end:   end,
-	}
-}
+func NewDateRange(start, end time.Time) *DateRange { _ = "STUB: not implemented"; return nil }
 
 func NewNamedDateRange(name string, start, end time.Time) *DateRange {
-	return &DateRange{
-		name:  name,
-		start: start,
-		end:   end,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }

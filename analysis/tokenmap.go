@@ -14,64 +14,31 @@
 
 package analysis
 
-import (
-	"bufio"
-	"bytes"
-	"io"
-	"io/ioutil"
-	"strings"
-)
-
 type TokenMap map[string]bool
 
 func NewTokenMap() TokenMap {
-	return make(TokenMap)
+	_ = "STUB: not implemented"
+	return *
+
+	// LoadFile reads in a list of tokens from a text file,
+	// one per line.
+	// Comments are supported using `#` or `|`
+	new(TokenMap)
 }
 
-// LoadFile reads in a list of tokens from a text file,
-// one per line.
-// Comments are supported using `#` or `|`
-func (t TokenMap) LoadFile(filename string) error {
-	data, err := ioutil.ReadFile(filename)
-	if err != nil {
-		return err
-	}
-	t.LoadBytes(data)
-	return nil
-}
+func (t TokenMap) LoadFile(filename string) error { _ = "STUB: not implemented"; return nil }
 
 // LoadBytes reads in a list of tokens from memory,
 // one per line.
 // Comments are supported using `#` or `|`
-func (t TokenMap) LoadBytes(data []byte) {
-	bytesReader := bytes.NewReader(data)
-	bufioReader := bufio.NewReader(bytesReader)
-	line, err := bufioReader.ReadString('\n')
-	for err == nil {
-		t.LoadLine(line)
-		line, err = bufioReader.ReadString('\n')
-	}
-	// if the err was EOF we still need to process the last value
-	if err == io.EOF {
-		t.LoadLine(line)
-	} else {
-		panic(err)
-	}
-}
+func (t TokenMap) LoadBytes(data []byte) { _ = "STUB: not implemented"; return }
+
+// if the err was EOF we still need to process the last value
 
 func (t TokenMap) LoadLine(line string) {
+	_ = "STUB: not implemented"
 	// find the start of a comment, if any
-	startComment := strings.IndexAny(line, "#|")
-	if startComment >= 0 {
-		line = line[:startComment]
-	}
-
-	tokens := strings.Fields(line)
-	for _, token := range tokens {
-		t.AddToken(token)
-	}
+	return
 }
 
-func (t TokenMap) AddToken(token string) {
-	t[token] = true
-}
+func (t TokenMap) AddToken(token string) { _ = "STUB: not implemented"; return }

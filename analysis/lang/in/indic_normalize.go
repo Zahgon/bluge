@@ -15,23 +15,15 @@
 package in
 
 import (
-	"bytes"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type IndicNormalizeFilter struct {
 }
 
-func NormalizeFilter() *IndicNormalizeFilter {
-	return &IndicNormalizeFilter{}
-}
+func NormalizeFilter() *IndicNormalizeFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *IndicNormalizeFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		runes := bytes.Runes(token.Term)
-		runes = normalize(runes)
-		token.Term = analysis.BuildTermFromRunes(runes)
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }

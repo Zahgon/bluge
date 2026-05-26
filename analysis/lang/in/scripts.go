@@ -18,7 +18,6 @@ import (
 	"unicode"
 
 	"github.com/bits-and-blooms/bitset"
-	"github.com/blugelabs/bluge/analysis"
 )
 
 type ScriptData struct {
@@ -66,9 +65,7 @@ var scripts = map[*unicode.RangeTable]*ScriptData{
 	},
 }
 
-func flag(ub *unicode.RangeTable) rune {
-	return scripts[ub].flag
-}
+func flag(ub *unicode.RangeTable) rune { _ = "STUB: not implemented"; return 0 }
 
 var decompositions = [][]rune{
 	/* devanagari, gujarati vowel candra O */
@@ -231,68 +228,20 @@ func init() {
 	}
 }
 
-func lookupScript(r rune) *unicode.RangeTable {
-	for script := range scripts {
-		if unicode.Is(script, r) {
-			return script
-		}
-	}
-	return nil
-}
+func lookupScript(r rune) *unicode.RangeTable { _ = "STUB: not implemented"; return nil }
 
-func normalize(input []rune) []rune {
-	inputLen := len(input)
-	for i := 0; i < inputLen; i++ {
-		r := input[i]
-		script := lookupScript(r)
-		if script != nil {
-			scriptData := scripts[script]
-			ch := r - scriptData.base
-			if scriptData.decompMask.Test(uint(ch)) {
-				input = compose(ch, script, scriptData, input, i, inputLen)
-				inputLen = len(input)
-			}
-		}
-	}
-	return input[0:inputLen]
-}
+func normalize(input []rune) []rune { _ = "STUB: not implemented"; return nil }
 
 func compose(ch0 rune, script0 *unicode.RangeTable, scriptData *ScriptData, input []rune, pos,
 	inputLen int) []rune {
-	if pos+1 >= inputLen {
-		return input // need at least 2 characters
-	}
-
-	ch1 := input[pos+1] - scriptData.base
-	script1 := lookupScript(input[pos+1])
-	if script0 != script1 {
-		return input // need to be same script
-	}
-
-	ch2 := rune(-1)
-	if pos+2 < inputLen {
-		ch2 = input[pos+2] - scriptData.base
-		script2 := lookupScript(input[pos+2])
-		if input[pos+2] == '\u200D' {
-			ch2 = 0xff // zero width joiner
-		} else if script2 != script1 {
-			ch2 = -1 // still allow 2 character match
-		}
-	}
-
-	for _, decomposition := range decompositions {
-		if decomposition[0] == ch0 &&
-			(decomposition[4]&scriptData.flag) != 0 {
-			if decomposition[1] == ch1 &&
-				(decomposition[2] < 0 || decomposition[2] == ch2) {
-				input[pos] = scriptData.base + decomposition[3]
-				input = analysis.DeleteRune(input, pos+1)
-				if decomposition[2] >= 0 {
-					input = analysis.DeleteRune(input, pos+1)
-				}
-				return input
-			}
-		}
-	}
-	return input
+	_ = "STUB: not implemented"
+	return nil
 }
+
+// need at least 2 characters
+
+// need to be same script
+
+// zero width joiner
+
+// still allow 2 character match

@@ -30,51 +30,30 @@ type DocumentMatchPool struct {
 }
 
 func defaultDocumentMatchPoolTooSmall(p *DocumentMatchPool) *DocumentMatch {
-	return &DocumentMatch{}
+	_ = "STUB: not implemented"
+	return nil
+
+	// NewDocumentMatchPool will build a DocumentMatchPool with memory
+	// pre-allocated to accommodate the requested number of DocumentMatch
+	// instances
 }
 
-// NewDocumentMatchPool will build a DocumentMatchPool with memory
-// pre-allocated to accommodate the requested number of DocumentMatch
-// instances
 func NewDocumentMatchPool(size, sortSize int) *DocumentMatchPool {
-	avail := make(DocumentMatchCollection, size)
-	// pre-allocate the expected number of instances
-	startBlock := make([]DocumentMatch, size)
-	startSorts := make([][]byte, size*sortSize)
-	// make these initial instances available
-	i, j := 0, 0
-	for i < size {
-		avail[i] = &startBlock[i]
-		avail[i].SortValue = startSorts[j:j]
-		i++
-		j += sortSize
-	}
-	return &DocumentMatchPool{
-		avail:    avail,
-		TooSmall: defaultDocumentMatchPoolTooSmall,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
+
+// pre-allocate the expected number of instances
+
+// make these initial instances available
 
 // Get returns an available DocumentMatch from the pool
 // if the pool was not allocated with sufficient size, an allocation will
 // occur to satisfy this request.  As a side-effect this will grow the size
 // of the pool.
-func (p *DocumentMatchPool) Get() *DocumentMatch {
-	var rv *DocumentMatch
-	if len(p.avail) > 0 {
-		rv, p.avail = p.avail[len(p.avail)-1], p.avail[:len(p.avail)-1]
-	} else {
-		rv = p.TooSmall(p)
-	}
-	return rv
-}
+func (p *DocumentMatchPool) Get() *DocumentMatch { _ = "STUB: not implemented"; return nil }
 
 // Put returns a DocumentMatch to the pool
-func (p *DocumentMatchPool) Put(d *DocumentMatch) {
-	if d == nil {
-		return
-	}
-	// reset DocumentMatch before returning it to available pool
-	d.Reset()
-	p.avail = append(p.avail, d)
-}
+func (p *DocumentMatchPool) Put(d *DocumentMatch) { _ = "STUB: not implemented"; return }
+
+// reset DocumentMatch before returning it to available pool

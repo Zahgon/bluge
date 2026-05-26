@@ -22,33 +22,16 @@ type Batch struct {
 	persistedCallback func(error)
 }
 
-func NewBatch() *Batch {
-	return &Batch{}
-}
+func NewBatch() *Batch { _ = "STUB: not implemented"; return nil }
 
-func (b *Batch) Insert(doc segment.Document) {
-	b.documents = append(b.documents, doc)
-}
+func (b *Batch) Insert(doc segment.Document) { _ = "STUB: not implemented"; return }
 
-func (b *Batch) Update(id segment.Term, doc segment.Document) {
-	b.documents = append(b.documents, doc)
-	b.ids = append(b.ids, id)
-}
+func (b *Batch) Update(id segment.Term, doc segment.Document) { _ = "STUB: not implemented"; return }
 
-func (b *Batch) Delete(id segment.Term) {
-	b.ids = append(b.ids, id)
-}
+func (b *Batch) Delete(id segment.Term) { _ = "STUB: not implemented"; return }
 
-func (b *Batch) Reset() {
-	b.documents = b.documents[:0]
-	b.ids = b.ids[:0]
-	b.persistedCallback = nil
-}
+func (b *Batch) Reset() { _ = "STUB: not implemented"; return }
 
-func (b *Batch) SetPersistedCallback(f func(error)) {
-	b.persistedCallback = f
-}
+func (b *Batch) SetPersistedCallback(f func(error)) { _ = "STUB: not implemented"; return }
 
-func (b *Batch) PersistedCallback() func(error) {
-	return b.persistedCallback
-}
+func (b *Batch) PersistedCallback() func(error) { _ = "STUB: not implemented"; return nil }

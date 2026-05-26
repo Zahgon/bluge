@@ -20,38 +20,17 @@ import (
 
 type Document []Field
 
-func NewDocument(id string) *Document {
-	return &Document{
-		NewKeywordField(_idField, id).StoreValue().Sortable(),
-	}
-}
+func NewDocument(id string) *Document { _ = "STUB: not implemented"; return nil }
 
-func NewDocumentWithIdentifier(id Identifier) *Document {
-	return &Document{
-		NewKeywordFieldBytes(id.Field(), id.Term()).StoreValue().Sortable(),
-	}
-}
+func NewDocumentWithIdentifier(id Identifier) *Document { _ = "STUB: not implemented"; return nil }
 
-func (d Document) Size() int {
-	sizeInBytes := sizeOfSlice
-
-	for _, entry := range d {
-		sizeInBytes += entry.Size()
-	}
-
-	return sizeInBytes
-}
+func (d Document) Size() int { _ = "STUB: not implemented"; return 0 }
 
 // ID is an experimental helper method
 // to simplify common use cases
-func (d Document) ID() segment.Term {
-	return Identifier(d[0].Value())
-}
+func (d Document) ID() segment.Term { _ = "STUB: not implemented"; return *new(segment.Term) }
 
-func (d *Document) AddField(f Field) *Document {
-	*d = append(*d, f)
-	return d
-}
+func (d *Document) AddField(f Field) *Document { _ = "STUB: not implemented"; return nil }
 
 // FieldConsumer is anything which can consume a field
 // Fields can implement this interface to consume the
@@ -60,34 +39,10 @@ type FieldConsumer interface {
 	Consume(Field)
 }
 
-func (d Document) Analyze() {
-	fieldOffsets := map[string]int{}
-	for _, field := range d {
-		if !field.Index() {
-			continue
-		}
-		fieldOffset := fieldOffsets[field.Name()]
-		if fieldOffset > 0 {
-			fieldOffset += field.PositionIncrementGap()
-		}
-		lastPos := field.Analyze(fieldOffset)
-		fieldOffsets[field.Name()] = lastPos
+func (d Document) Analyze() { _ = "STUB: not implemented"; return }
 
-		// see if any of the composite fields need this
-		for _, otherField := range d {
-			if otherField == field {
-				// never include yourself
-				continue
-			}
-			if fieldConsumer, ok := otherField.(FieldConsumer); ok {
-				fieldConsumer.Consume(field)
-			}
-		}
-	}
-}
+// see if any of the composite fields need this
 
-func (d Document) EachField(vf segment.VisitField) {
-	for _, field := range d {
-		vf(field)
-	}
-}
+// never include yourself
+
+func (d Document) EachField(vf segment.VisitField) { _ = "STUB: not implemented"; return }

@@ -24,14 +24,11 @@ type UnicodeNormalizeFilter struct {
 }
 
 func NewUnicodeNormalizeFilter(form norm.Form) *UnicodeNormalizeFilter {
-	return &UnicodeNormalizeFilter{
-		form: form,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (s *UnicodeNormalizeFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		token.Term = s.form.Bytes(token.Term)
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }

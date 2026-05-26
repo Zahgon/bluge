@@ -15,53 +15,17 @@
 package fr
 
 import (
-	"bytes"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type FrenchMinimalStemmerFilter struct {
 }
 
-func MinimalStemmerFilter() *FrenchMinimalStemmerFilter {
-	return &FrenchMinimalStemmerFilter{}
-}
+func MinimalStemmerFilter() *FrenchMinimalStemmerFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *FrenchMinimalStemmerFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		runes := bytes.Runes(token.Term)
-		runes = minstem(runes)
-		token.Term = analysis.BuildTermFromRunes(runes)
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func minstem(input []rune) []rune {
-	if len(input) < 6 {
-		return input
-	}
-
-	if input[len(input)-1] == 'x' {
-		if input[len(input)-3] == 'a' && input[len(input)-2] == 'u' {
-			input[len(input)-2] = 'l'
-		}
-		return input[0 : len(input)-1]
-	}
-
-	if input[len(input)-1] == 's' {
-		input = input[0 : len(input)-1]
-	}
-	if input[len(input)-1] == 'r' {
-		input = input[0 : len(input)-1]
-	}
-	if input[len(input)-1] == 'e' {
-		input = input[0 : len(input)-1]
-	}
-	if input[len(input)-1] == 'é' {
-		input = input[0 : len(input)-1]
-	}
-	if input[len(input)-1] == input[len(input)-2] {
-		input = input[0 : len(input)-1]
-	}
-	return input
-}
+func minstem(input []rune) []rune { _ = "STUB: not implemented"; return nil }

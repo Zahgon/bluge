@@ -14,10 +14,6 @@
 
 package token
 
-import (
-	"unicode"
-)
-
 // States codify the classes that the parser recognizes.
 type State interface {
 	// is _sym_ the start character
@@ -30,58 +26,35 @@ type State interface {
 
 type LowerCaseState struct{}
 
-func (s *LowerCaseState) Member(sym rune, peek *rune) bool {
-	return unicode.IsLower(sym)
-}
+func (s *LowerCaseState) Member(sym rune, peek *rune) bool { _ = "STUB: not implemented"; return false }
 
-func (s *LowerCaseState) StartSym(sym rune) bool {
-	return s.Member(sym, nil)
-}
+func (s *LowerCaseState) StartSym(sym rune) bool { _ = "STUB: not implemented"; return false }
 
 type UpperCaseState struct {
 	startedCollecting bool // denotes that the start character has been read
 	collectingUpper   bool // denotes if this is a class of all upper case letters
 }
 
-func (s *UpperCaseState) Member(sym rune, peek *rune) bool {
-	if !(unicode.IsLower(sym) || unicode.IsUpper(sym)) {
-		return false
-	}
+func (s *UpperCaseState) Member(sym rune, peek *rune) bool { _ = "STUB: not implemented"; return false }
 
-	if peek != nil && unicode.IsUpper(sym) && unicode.IsLower(*peek) {
-		return false
-	}
+// now we have to determine if upper-case letters are collected.
 
-	if !s.startedCollecting {
-		// now we have to determine if upper-case letters are collected.
-		s.startedCollecting = true
-		s.collectingUpper = unicode.IsUpper(sym)
-		return true
-	}
-
-	return s.collectingUpper == unicode.IsUpper(sym)
-}
-
-func (s *UpperCaseState) StartSym(sym rune) bool {
-	return unicode.IsUpper(sym)
-}
+func (s *UpperCaseState) StartSym(sym rune) bool { _ = "STUB: not implemented"; return false }
 
 type NumberCaseState struct{}
 
 func (s *NumberCaseState) Member(sym rune, peek *rune) bool {
-	return unicode.IsNumber(sym)
+	_ = "STUB: not implemented"
+	return false
 }
 
-func (s *NumberCaseState) StartSym(sym rune) bool {
-	return s.Member(sym, nil)
-}
+func (s *NumberCaseState) StartSym(sym rune) bool { _ = "STUB: not implemented"; return false }
 
 type NonAlphaNumericCaseState struct{}
 
 func (s *NonAlphaNumericCaseState) Member(sym rune, peek *rune) bool {
-	return !unicode.IsLower(sym) && !unicode.IsUpper(sym) && !unicode.IsNumber(sym)
+	_ = "STUB: not implemented"
+	return false
 }
 
-func (s *NonAlphaNumericCaseState) StartSym(sym rune) bool {
-	return s.Member(sym, nil)
-}
+func (s *NonAlphaNumericCaseState) StartSym(sym rune) bool { _ = "STUB: not implemented"; return false }

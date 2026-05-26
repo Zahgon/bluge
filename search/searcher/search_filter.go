@@ -31,54 +31,26 @@ type FilteringSearcher struct {
 }
 
 func NewFilteringSearcher(s search.Searcher, filter FilterFunc) *FilteringSearcher {
-	return &FilteringSearcher{
-		child:  s,
-		accept: filter,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (f *FilteringSearcher) Size() int {
-	return reflectStaticSizeFilteringSearcher + sizeOfPtr +
-		f.child.Size()
-}
+func (f *FilteringSearcher) Size() int { _ = "STUB: not implemented"; return 0 }
 
 func (f *FilteringSearcher) Next(ctx *search.Context) (*search.DocumentMatch, error) {
-	next, err := f.child.Next(ctx)
-	for next != nil && err == nil {
-		if f.accept(next) {
-			return next, nil
-		}
-		next, err = f.child.Next(ctx)
-	}
-	return nil, err
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (f *FilteringSearcher) Advance(ctx *search.Context, number uint64) (*search.DocumentMatch, error) {
-	adv, err := f.child.Advance(ctx, number)
-	if err != nil {
-		return nil, err
-	}
-	if adv == nil {
-		return nil, nil
-	}
-	if f.accept(adv) {
-		return adv, nil
-	}
-	return f.Next(ctx)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (f *FilteringSearcher) Close() error {
-	return f.child.Close()
-}
+func (f *FilteringSearcher) Close() error { _ = "STUB: not implemented"; return nil }
 
-func (f *FilteringSearcher) Count() uint64 {
-	return f.child.Count()
-}
+func (f *FilteringSearcher) Count() uint64 { _ = "STUB: not implemented"; return 0 }
 
-func (f *FilteringSearcher) Min() int {
-	return f.child.Min()
-}
+func (f *FilteringSearcher) Min() int { _ = "STUB: not implemented"; return 0 }
 
-func (f *FilteringSearcher) DocumentMatchPoolSize() int {
-	return f.child.DocumentMatchPoolSize()
-}
+func (f *FilteringSearcher) DocumentMatchPoolSize() int { _ = "STUB: not implemented"; return 0 }

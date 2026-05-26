@@ -16,13 +16,8 @@ package mergeplan
 
 type byLiveSizeDescending []Segment
 
-func (a byLiveSizeDescending) Len() int { return len(a) }
+func (a byLiveSizeDescending) Len() int { _ = "STUB: not implemented"; return 0 }
 
-func (a byLiveSizeDescending) Swap(i, j int) { a[i], a[j] = a[j], a[i] }
+func (a byLiveSizeDescending) Swap(i, j int) { _ = "STUB: not implemented"; return }
 
-func (a byLiveSizeDescending) Less(i, j int) bool {
-	if a[i].LiveSize() != a[j].LiveSize() {
-		return a[i].LiveSize() > a[j].LiveSize()
-	}
-	return a[i].ID() < a[j].ID()
-}
+func (a byLiveSizeDescending) Less(i, j int) bool { _ = "STUB: not implemented"; return false }

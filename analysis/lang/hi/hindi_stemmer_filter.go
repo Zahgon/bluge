@@ -15,124 +15,29 @@
 package hi
 
 import (
-	"bytes"
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type HindiStemmerFilter struct {
 }
 
-func StemmerFilter() *HindiStemmerFilter {
-	return &HindiStemmerFilter{}
-}
+func StemmerFilter() *HindiStemmerFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *HindiStemmerFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		// if not protected keyword, stem it
-		if !token.KeyWord {
-			stemmed := stem(token.Term)
-			token.Term = stemmed
-		}
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func stem(input []byte) []byte {
-	inputLen := utf8.RuneCount(input)
+// if not protected keyword, stem it
 
-	// 5
-	if inputLen > 6 &&
-		(bytes.HasSuffix(input, []byte("ाएंगी")) ||
-			bytes.HasSuffix(input, []byte("ाएंगे")) ||
-			bytes.HasSuffix(input, []byte("ाऊंगी")) ||
-			bytes.HasSuffix(input, []byte("ाऊंगा")) ||
-			bytes.HasSuffix(input, []byte("ाइयाँ")) ||
-			bytes.HasSuffix(input, []byte("ाइयों")) ||
-			bytes.HasSuffix(input, []byte("ाइयां"))) {
-		return analysis.TruncateRunes(input, 5)
-	}
+func stem(input []byte) []byte { _ = "STUB: not implemented"; return nil }
 
-	// 4
-	if inputLen > 5 &&
-		(bytes.HasSuffix(input, []byte("ाएगी")) ||
-			bytes.HasSuffix(input, []byte("ाएगा")) ||
-			bytes.HasSuffix(input, []byte("ाओगी")) ||
-			bytes.HasSuffix(input, []byte("ाओगे")) ||
-			bytes.HasSuffix(input, []byte("एंगी")) ||
-			bytes.HasSuffix(input, []byte("ेंगी")) ||
-			bytes.HasSuffix(input, []byte("एंगे")) ||
-			bytes.HasSuffix(input, []byte("ेंगे")) ||
-			bytes.HasSuffix(input, []byte("ूंगी")) ||
-			bytes.HasSuffix(input, []byte("ूंगा")) ||
-			bytes.HasSuffix(input, []byte("ातीं")) ||
-			bytes.HasSuffix(input, []byte("नाओं")) ||
-			bytes.HasSuffix(input, []byte("नाएं")) ||
-			bytes.HasSuffix(input, []byte("ताओं")) ||
-			bytes.HasSuffix(input, []byte("ताएं")) ||
-			bytes.HasSuffix(input, []byte("ियाँ")) ||
-			bytes.HasSuffix(input, []byte("ियों")) ||
-			bytes.HasSuffix(input, []byte("ियां"))) {
-		return analysis.TruncateRunes(input, 4)
-	}
+// 5
 
-	// 3
-	if inputLen > 4 &&
-		(bytes.HasSuffix(input, []byte("ाकर")) ||
-			bytes.HasSuffix(input, []byte("ाइए")) ||
-			bytes.HasSuffix(input, []byte("ाईं")) ||
-			bytes.HasSuffix(input, []byte("ाया")) ||
-			bytes.HasSuffix(input, []byte("ेगी")) ||
-			bytes.HasSuffix(input, []byte("ेगा")) ||
-			bytes.HasSuffix(input, []byte("ोगी")) ||
-			bytes.HasSuffix(input, []byte("ोगे")) ||
-			bytes.HasSuffix(input, []byte("ाने")) ||
-			bytes.HasSuffix(input, []byte("ाना")) ||
-			bytes.HasSuffix(input, []byte("ाते")) ||
-			bytes.HasSuffix(input, []byte("ाती")) ||
-			bytes.HasSuffix(input, []byte("ाता")) ||
-			bytes.HasSuffix(input, []byte("तीं")) ||
-			bytes.HasSuffix(input, []byte("ाओं")) ||
-			bytes.HasSuffix(input, []byte("ाएं")) ||
-			bytes.HasSuffix(input, []byte("ुओं")) ||
-			bytes.HasSuffix(input, []byte("ुएं")) ||
-			bytes.HasSuffix(input, []byte("ुआं"))) {
-		return analysis.TruncateRunes(input, 3)
-	}
+// 4
 
-	// 2
-	if inputLen > 3 &&
-		(bytes.HasSuffix(input, []byte("कर")) ||
-			bytes.HasSuffix(input, []byte("ाओ")) ||
-			bytes.HasSuffix(input, []byte("िए")) ||
-			bytes.HasSuffix(input, []byte("ाई")) ||
-			bytes.HasSuffix(input, []byte("ाए")) ||
-			bytes.HasSuffix(input, []byte("ने")) ||
-			bytes.HasSuffix(input, []byte("नी")) ||
-			bytes.HasSuffix(input, []byte("ना")) ||
-			bytes.HasSuffix(input, []byte("ते")) ||
-			bytes.HasSuffix(input, []byte("ीं")) ||
-			bytes.HasSuffix(input, []byte("ती")) ||
-			bytes.HasSuffix(input, []byte("ता")) ||
-			bytes.HasSuffix(input, []byte("ाँ")) ||
-			bytes.HasSuffix(input, []byte("ां")) ||
-			bytes.HasSuffix(input, []byte("ों")) ||
-			bytes.HasSuffix(input, []byte("ें"))) {
-		return analysis.TruncateRunes(input, 2)
-	}
+// 3
 
-	// 1
-	if inputLen > 2 &&
-		(bytes.HasSuffix(input, []byte("ो")) ||
-			bytes.HasSuffix(input, []byte("े")) ||
-			bytes.HasSuffix(input, []byte("ू")) ||
-			bytes.HasSuffix(input, []byte("ु")) ||
-			bytes.HasSuffix(input, []byte("ी")) ||
-			bytes.HasSuffix(input, []byte("ि")) ||
-			bytes.HasSuffix(input, []byte("ा"))) {
-		return analysis.TruncateRunes(input, 1)
-	}
+// 2
 
-	return input
-}
+// 1

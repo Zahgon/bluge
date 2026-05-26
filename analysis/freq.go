@@ -41,25 +41,15 @@ type TokenLocation struct {
 	PositionVal int
 }
 
-func (tl *TokenLocation) Field() string {
-	return tl.FieldVal
-}
+func (tl *TokenLocation) Field() string { _ = "STUB: not implemented"; return "" }
 
-func (tl *TokenLocation) Pos() int {
-	return tl.PositionVal
-}
+func (tl *TokenLocation) Pos() int { _ = "STUB: not implemented"; return 0 }
 
-func (tl *TokenLocation) Start() int {
-	return tl.StartVal
-}
+func (tl *TokenLocation) Start() int { _ = "STUB: not implemented"; return 0 }
 
-func (tl *TokenLocation) End() int {
-	return tl.EndVal
-}
+func (tl *TokenLocation) End() int { _ = "STUB: not implemented"; return 0 }
 
-func (tl *TokenLocation) Size() int {
-	return reflectStaticSizeTokenLocation
-}
+func (tl *TokenLocation) Size() int { _ = "STUB: not implemented"; return 0 }
 
 // TokenFreq represents all the occurrences of a term in all fields of a
 // document.
@@ -69,132 +59,43 @@ type TokenFreq struct {
 	frequency int
 }
 
-func (tf *TokenFreq) Size() int {
-	rv := reflectStaticSizeTokenFreq
-	rv += len(tf.TermVal)
-	for _, loc := range tf.Locations {
-		rv += loc.Size()
-	}
-	return rv
-}
+func (tf *TokenFreq) Size() int { _ = "STUB: not implemented"; return 0 }
 
-func (tf *TokenFreq) Term() []byte {
-	return tf.TermVal
-}
+func (tf *TokenFreq) Term() []byte { _ = "STUB: not implemented"; return nil }
 
-func (tf *TokenFreq) Frequency() int {
-	return tf.frequency
-}
+func (tf *TokenFreq) Frequency() int { _ = "STUB: not implemented"; return 0 }
 
 func (tf *TokenFreq) EachLocation(location segment.VisitLocation) {
-	for _, tl := range tf.Locations {
-		location(tl)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 // TokenFrequencies maps document terms to their combined frequencies from all
 // fields.
 type TokenFrequencies map[string]*TokenFreq
 
-func (tfs TokenFrequencies) Size() int {
-	rv := sizeOfMap
-	rv += len(tfs) * (sizeOfString + sizeOfPtr)
-	for k, v := range tfs {
-		rv += len(k)
-		rv += v.Size()
-	}
-	return rv
-}
+func (tfs TokenFrequencies) Size() int { _ = "STUB: not implemented"; return 0 }
 
 func (tfs TokenFrequencies) MergeAll(remoteField string, other TokenFrequencies) {
+	_ = "STUB: not implemented"
 	// walk the new token frequencies
-	for tfk, tf := range other {
-		tfs.mergeOne(remoteField, tfk, tf)
-	}
+	return
 }
 
 func (tfs TokenFrequencies) mergeOne(remoteField, tfk string, tf *TokenFreq) {
+	_ = "STUB: not implemented"
 	// set the remoteField value in incoming token freqs
-	for _, l := range tf.Locations {
-		l.FieldVal = remoteField
-	}
-	existingTf, exists := tfs[tfk]
-	if exists {
-		existingTf.Locations = append(existingTf.Locations, tf.Locations...)
-		existingTf.frequency += tf.frequency
-	} else {
-		tfs[tfk] = &TokenFreq{
-			TermVal:   tf.TermVal,
-			frequency: tf.frequency,
-			Locations: make([]*TokenLocation, len(tf.Locations)),
-		}
-		copy(tfs[tfk].Locations, tf.Locations)
-	}
+	return
 }
 
 func (tfs TokenFrequencies) MergeOneBytes(remoteField string, tfk []byte, tf *TokenFreq) {
+	_ = "STUB: not implemented"
 	// set the remoteField value in incoming token freqs
-	for _, l := range tf.Locations {
-		l.FieldVal = remoteField
-	}
-	existingTf, exists := tfs[string(tfk)]
-	if exists {
-		existingTf.Locations = append(existingTf.Locations, tf.Locations...)
-		existingTf.frequency += tf.frequency
-	} else {
-		tfs[string(tfk)] = &TokenFreq{
-			TermVal:   tf.TermVal,
-			frequency: tf.frequency,
-			Locations: make([]*TokenLocation, len(tf.Locations)),
-		}
-		copy(tfs[string(tfk)].Locations, tf.Locations)
-	}
+	return
 }
 
 func TokenFrequency(tokens TokenStream, includeTermVectors bool, startOffset int) (
 	tokenFreqs TokenFrequencies, position int) {
-	tokenFreqs = make(map[string]*TokenFreq, len(tokens))
-
-	if includeTermVectors {
-		tls := make([]TokenLocation, len(tokens))
-		tlNext := 0
-
-		position = startOffset
-		for _, token := range tokens {
-			position += token.PositionIncr
-			tls[tlNext] = TokenLocation{
-				StartVal:    token.Start,
-				EndVal:      token.End,
-				PositionVal: position,
-			}
-
-			curr, ok := tokenFreqs[string(token.Term)]
-			if ok {
-				curr.Locations = append(curr.Locations, &tls[tlNext])
-				curr.frequency++
-			} else {
-				tokenFreqs[string(token.Term)] = &TokenFreq{
-					TermVal:   token.Term,
-					Locations: []*TokenLocation{&tls[tlNext]},
-					frequency: 1,
-				}
-			}
-
-			tlNext++
-		}
-	} else {
-		for _, token := range tokens {
-			curr, exists := tokenFreqs[string(token.Term)]
-			if exists {
-				curr.frequency++
-			} else {
-				tokenFreqs[string(token.Term)] = &TokenFreq{
-					TermVal:   token.Term,
-					frequency: 1,
-				}
-			}
-		}
-	}
-
-	return tokenFreqs, position
+	_ = "STUB: not implemented"
+	return *new(TokenFrequencies), 0
 }

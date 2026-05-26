@@ -22,15 +22,13 @@ const _idField = "_id"
 
 type Identifier string
 
-func (i Identifier) Field() string {
-	return _idField
-}
+func (i Identifier) Field() string { _ = "STUB: not implemented"; return "" }
 
 func (i Identifier) Term() []byte {
-	return []byte(i)
+	_ = "STUB: not implemented"
+
+	// NewBatch creates a new empty batch.
+	return nil
 }
 
-// NewBatch creates a new empty batch.
-func NewBatch() *index.Batch {
-	return index.NewBatch()
-}
+func NewBatch() *index.Batch { _ = "STUB: not implemented"; return nil }

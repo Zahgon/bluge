@@ -34,59 +34,30 @@ type segmentSnapshot struct {
 }
 
 func (s *segmentSnapshot) Segment() segment.Segment {
-	return s.segment
+	_ = "STUB: not implemented"
+	return *new(segment.Segment)
 }
 
-func (s *segmentSnapshot) Deleted() *roaring.Bitmap {
-	return s.deleted
-}
+func (s *segmentSnapshot) Deleted() *roaring.Bitmap { _ = "STUB: not implemented"; return nil }
 
-func (s *segmentSnapshot) ID() uint64 {
-	return s.id
-}
+func (s *segmentSnapshot) ID() uint64 { _ = "STUB: not implemented"; return 0 }
 
-func (s *segmentSnapshot) FullSize() int64 {
-	return int64(s.segment.Count())
-}
+func (s *segmentSnapshot) FullSize() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (s segmentSnapshot) LiveSize() int64 {
-	return int64(s.Count())
-}
+func (s segmentSnapshot) LiveSize() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (s *segmentSnapshot) Close() error {
-	return s.segment.Close()
-}
+func (s *segmentSnapshot) Close() error { _ = "STUB: not implemented"; return nil }
 
 func (s *segmentSnapshot) VisitDocument(num uint64, visitor segment.StoredFieldVisitor) error {
-	return s.segment.VisitStoredFields(num, visitor)
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (s *segmentSnapshot) Count() uint64 {
-	rv := s.segment.Count()
-	if s.deleted != nil {
-		rv -= s.deleted.GetCardinality()
-	}
-	return rv
-}
+func (s *segmentSnapshot) Count() uint64 { _ = "STUB: not implemented"; return 0 }
 
 // DocNumbersLive returns a bitmap containing doc numbers for all live docs
-func (s *segmentSnapshot) DocNumbersLive() *roaring.Bitmap {
-	rv := roaring.NewBitmap()
-	rv.AddRange(0, s.segment.Count())
-	if s.deleted != nil {
-		rv.AndNot(s.deleted)
-	}
-	return rv
-}
+func (s *segmentSnapshot) DocNumbersLive() *roaring.Bitmap { _ = "STUB: not implemented"; return nil }
 
-func (s *segmentSnapshot) Fields() []string {
-	return s.segment.Fields()
-}
+func (s *segmentSnapshot) Fields() []string { _ = "STUB: not implemented"; return nil }
 
-func (s *segmentSnapshot) Size() (rv int) {
-	rv = s.segment.Size()
-	if s.deleted != nil {
-		rv += int(s.deleted.GetSizeInBytes())
-	}
-	return
-}
+func (s *segmentSnapshot) Size() (rv int) { _ = "STUB: not implemented"; return 0 }

@@ -15,9 +15,6 @@
 package token
 
 import (
-	"bytes"
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -31,64 +28,16 @@ type DictionaryCompoundFilter struct {
 
 func NewDictionaryCompoundFilter(dict analysis.TokenMap, minWordSize, minSubWordSize, maxSubWordSize int,
 	onlyLongestMatch bool) *DictionaryCompoundFilter {
-	return &DictionaryCompoundFilter{
-		dict:             dict,
-		minWordSize:      minWordSize,
-		minSubWordSize:   minSubWordSize,
-		maxSubWordSize:   maxSubWordSize,
-		onlyLongestMatch: onlyLongestMatch,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (f *DictionaryCompoundFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	rv := make(analysis.TokenStream, 0, len(input))
-
-	for _, token := range input {
-		rv = append(rv, token)
-		tokenLen := utf8.RuneCount(token.Term)
-		if tokenLen >= f.minWordSize {
-			newtokens := f.decompose(token)
-			for _, newtoken := range newtokens {
-				rv = append(rv, newtoken)
-			}
-		}
-	}
-
-	return rv
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
 func (f *DictionaryCompoundFilter) decompose(token *analysis.Token) []*analysis.Token {
-	runes := bytes.Runes(token.Term)
-	rv := make([]*analysis.Token, 0)
-	rlen := len(runes)
-	for i := 0; i <= (rlen - f.minSubWordSize); i++ {
-		var longestMatchToken *analysis.Token
-		for j := f.minSubWordSize; j <= f.maxSubWordSize; j++ {
-			if i+j > rlen {
-				break
-			}
-			_, inDict := f.dict[string(runes[i:i+j])]
-			if inDict {
-				newtoken := analysis.Token{
-					Term:         []byte(string(runes[i : i+j])),
-					PositionIncr: 0,
-					Start:        token.Start + i,
-					End:          token.Start + i + j,
-					Type:         token.Type,
-					KeyWord:      token.KeyWord,
-				}
-				if f.onlyLongestMatch {
-					if longestMatchToken == nil || utf8.RuneCount(longestMatchToken.Term) < j {
-						longestMatchToken = &newtoken
-					}
-				} else {
-					rv = append(rv, &newtoken)
-				}
-			}
-		}
-		if f.onlyLongestMatch && longestMatchToken != nil {
-			rv = append(rv, longestMatchToken)
-		}
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return nil
 }

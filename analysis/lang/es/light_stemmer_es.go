@@ -15,64 +15,18 @@
 package es
 
 import (
-	"bytes"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type SpanishLightStemmerFilter struct {
 }
 
-func LightStemmerFilter() *SpanishLightStemmerFilter {
-	return &SpanishLightStemmerFilter{}
-}
+func LightStemmerFilter() *SpanishLightStemmerFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *SpanishLightStemmerFilter) Filter(
 	input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		runes := bytes.Runes(token.Term)
-		runes = stem(runes)
-		token.Term = analysis.BuildTermFromRunes(runes)
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func stem(input []rune) []rune {
-	l := len(input)
-	if l < 5 {
-		return input
-	}
-
-	for i, r := range input {
-		switch r {
-		case 'à', 'á', 'â', 'ä':
-			input[i] = 'a'
-		case 'ò', 'ó', 'ô', 'ö':
-			input[i] = 'o'
-		case 'è', 'é', 'ê', 'ë':
-			input[i] = 'e'
-		case 'ù', 'ú', 'û', 'ü':
-			input[i] = 'u'
-		case 'ì', 'í', 'î', 'ï':
-			input[i] = 'i'
-		}
-	}
-
-	switch input[l-1] {
-	case 'o', 'a', 'e':
-		return input[:l-1]
-	case 's':
-		if input[l-2] == 'e' && input[l-3] == 's' && input[l-4] == 'e' {
-			return input[:l-2]
-		}
-		if input[l-2] == 'e' && input[l-3] == 'c' {
-			input[l-3] = 'z'
-			return input[:l-2]
-		}
-		if input[l-2] == 'o' || input[l-2] == 'a' || input[l-2] == 'e' {
-			return input[:l-2]
-		}
-	}
-
-	return input
-}
+func stem(input []rune) []rune { _ = "STUB: not implemented"; return nil }

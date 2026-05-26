@@ -15,8 +15,6 @@
 package bluge
 
 import (
-	"fmt"
-
 	segment "github.com/blugelabs/bluge_segment_api"
 
 	"github.com/blugelabs/bluge/index"
@@ -27,53 +25,19 @@ type Writer struct {
 	chill  *index.Writer
 }
 
-func OpenWriter(config Config) (*Writer, error) {
-	rv := &Writer{
-		config: config,
-	}
+func OpenWriter(config Config) (*Writer, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	var err error
-	rv.chill, err = index.OpenWriter(config.indexConfig)
-	if err != nil {
-		return nil, fmt.Errorf("error opening index: %w", err)
-	}
-
-	return rv, nil
-}
-
-func (w *Writer) Insert(doc segment.Document) error {
-	b := NewBatch()
-	b.Insert(doc)
-	return w.Batch(b)
-}
+func (w *Writer) Insert(doc segment.Document) error { _ = "STUB: not implemented"; return nil }
 
 func (w *Writer) Update(id segment.Term, doc segment.Document) error {
-	b := NewBatch()
-	b.Update(id, doc)
-	return w.Batch(b)
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (w *Writer) Delete(id segment.Term) error {
-	b := NewBatch()
-	b.Delete(id)
-	return w.Batch(b)
-}
+func (w *Writer) Delete(id segment.Term) error { _ = "STUB: not implemented"; return nil }
 
-func (w *Writer) Batch(batch *index.Batch) error {
-	return w.chill.Batch(batch)
-}
+func (w *Writer) Batch(batch *index.Batch) error { _ = "STUB: not implemented"; return nil }
 
-func (w *Writer) Close() error {
-	return w.chill.Close()
-}
+func (w *Writer) Close() error { _ = "STUB: not implemented"; return nil }
 
-func (w *Writer) Reader() (*Reader, error) {
-	r, err := w.chill.Reader()
-	if err != nil {
-		return nil, fmt.Errorf("error getting nreal time reader: %w", err)
-	}
-	return &Reader{
-		config: w.config,
-		reader: r,
-	}, nil
-}
+func (w *Writer) Reader() (*Reader, error) { _ = "STUB: not implemented"; return nil, nil }

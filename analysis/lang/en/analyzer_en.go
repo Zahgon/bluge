@@ -23,20 +23,8 @@ package en
 
 import (
 	"github.com/blugelabs/bluge/analysis"
-	"github.com/blugelabs/bluge/analysis/token"
-	"github.com/blugelabs/bluge/analysis/tokenizer"
 )
 
 const AnalyzerName = "en"
 
-func NewAnalyzer() *analysis.Analyzer {
-	return &analysis.Analyzer{
-		Tokenizer: tokenizer.NewUnicodeTokenizer(),
-		TokenFilters: []analysis.TokenFilter{
-			NewPossessiveFilter(),
-			token.NewLowerCaseFilter(),
-			StopWordsFilter(),
-			StemmerFilter(),
-		},
-	}
-}
+func NewAnalyzer() *analysis.Analyzer { _ = "STUB: not implemented"; return nil }

@@ -14,14 +14,9 @@
 
 package highlight
 
-func NewHTMLHighlighter() *SimpleHighlighter {
-	fragmenter := NewSimpleFragmenter()
-	formatter := NewHTMLFragmentFormatter()
-	return NewSimpleHighlighter(fragmenter, formatter, DefaultSeparator)
-}
+func NewHTMLHighlighter() *SimpleHighlighter { _ = "STUB: not implemented"; return nil }
 
 func NewHTMLHighlighterTags(before, after string) *SimpleHighlighter {
-	fragmenter := NewSimpleFragmenter()
-	formatter := NewHTMLFragmentFormatterTags(before, after)
-	return NewSimpleHighlighter(fragmenter, formatter, DefaultSeparator)
+	_ = "STUB: not implemented"
+	return nil
 }

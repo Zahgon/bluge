@@ -138,76 +138,25 @@ func init() {
 
 // earthDiameter returns an estimation of the earth's diameter at the specified
 // latitude in kilometers
-func earthDiameter(lat float64) float64 {
-	index := math.Mod(math.Abs(lat)*radiusIndexer+0.5, float64(len(earthDiameterPerLatitude)))
-	if math.IsNaN(index) {
-		return 0
-	}
-	return earthDiameterPerLatitude[int(index)]
-}
+func earthDiameter(lat float64) float64 { _ = "STUB: not implemented"; return 0 }
 
 var pio2 = math.Pi / 2
 
-func sin(a float64) float64 {
-	return cos(a - pio2)
-}
+func sin(a float64) float64 { _ = "STUB: not implemented"; return 0 }
 
 // cos is a sloppy math (faster) implementation of math.Cos
-func cos(a float64) float64 {
-	if a < 0.0 {
-		a = -a
-	}
-	if a > sinCosMaxValueForIntModulo {
-		return math.Cos(a)
-	}
-	// index: possibly outside tables range.
-	index := int(a*sinCosIndexer + 0.5)
-	delta := (a - float64(index)*sinCosDeltaHi) - float64(index)*sinCosDeltaLo
-	// Making sure index is within tables range.
-	// Last value of each table is the same than first, so we ignore it (tabs size minus one) for modulo.
-	index &= (sinCosTabsSize - 2) // index % (SIN_COS_TABS_SIZE-1)
-	indexCos := cosTab[index]
-	indexSin := sinTab[index]
-	return indexCos + delta*(-indexSin+delta*(-indexCos*oneDivF2+delta*(indexSin*oneDivF3+delta*indexCos*oneDivF4)))
-}
+func cos(a float64) float64 { _ = "STUB: not implemented"; return 0 }
+
+// index: possibly outside tables range.
+
+// Making sure index is within tables range.
+// Last value of each table is the same than first, so we ignore it (tabs size minus one) for modulo.
+// index % (SIN_COS_TABS_SIZE-1)
 
 // asin is a sloppy math (faster) implementation of math.Asin
-func asin(a float64) float64 {
-	var negateResult bool
-	if a < 0 {
-		a = -a
-		negateResult = true
-	}
-	if a <= asinMaxValueForTabs {
-		index := int(a*asinIndexer + 0.5)
-		delta := a - float64(index)*asinDelta
-		result := asinTab[index] + delta*(asinDer1DivF1Tab[index]+delta*(asinDer2DivF2Tab[index]+delta*
-			(asinDer3DivF3Tab[index]+delta*asinDer4DivF4Tab[index])))
-		if negateResult {
-			return -result
-		}
-		return result
-	}
-	// value > ASIN_MAX_VALUE_FOR_TABS, or value is NaN
-	// This part is derived from fdlibm.
-	if a < 1 {
-		t := (1.0 - a) * 0.5
-		p := t * (asinPs0 + t*(asinPs1+t*(asinPs2+t*(asinPs3+t*(asinPs4+t+asinPs5)))))
-		q := 1.0 + t*(asinQs1+t*(asinQs2+t*(asinQs3+t*asinQs4)))
-		s := math.Sqrt(t)
-		z := s + s*(p/q)
-		result := asinPio2Hi - ((z + z) - asinPio2Lo)
-		if negateResult {
-			return -result
-		}
-		return result
-	}
-	// value >= 1.0, or value is NaN
-	if a == 1.0 {
-		if negateResult {
-			return -math.Pi / 2
-		}
-		return math.Pi / 2
-	}
-	return math.NaN()
-}
+func asin(a float64) float64 { _ = "STUB: not implemented"; return 0 }
+
+// value > ASIN_MAX_VALUE_FOR_TABS, or value is NaN
+// This part is derived from fdlibm.
+
+// value >= 1.0, or value is NaN

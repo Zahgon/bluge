@@ -18,6 +18,4 @@ import (
 	"github.com/blugelabs/bluge/analysis/token"
 )
 
-func ElisionFilter() *token.ElisionFilter {
-	return token.NewElisionFilter(Articles())
-}
+func ElisionFilter() *token.ElisionFilter { _ = "STUB: not implemented"; return nil }

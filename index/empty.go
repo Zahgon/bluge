@@ -19,27 +19,21 @@ import segment "github.com/blugelabs/bluge_segment_api"
 type emptyPostingsIterator struct{}
 
 func (e *emptyPostingsIterator) Next() (segment.Posting, error) {
-	return nil, nil
+	_ = "STUB: not implemented"
+	return *new(segment.Posting), nil
 }
 
 func (e *emptyPostingsIterator) Advance(uint64) (segment.Posting, error) {
-	return nil, nil
+	_ = "STUB: not implemented"
+	return *new(segment.Posting), nil
 }
 
-func (e *emptyPostingsIterator) Size() int {
-	return 0
-}
+func (e *emptyPostingsIterator) Size() int { _ = "STUB: not implemented"; return 0 }
 
-func (e *emptyPostingsIterator) Empty() bool {
-	return true
-}
+func (e *emptyPostingsIterator) Empty() bool { _ = "STUB: not implemented"; return false }
 
-func (e *emptyPostingsIterator) Count() uint64 {
-	return 0
-}
+func (e *emptyPostingsIterator) Count() uint64 { _ = "STUB: not implemented"; return 0 }
 
-func (e *emptyPostingsIterator) Close() error {
-	return nil
-}
+func (e *emptyPostingsIterator) Close() error { _ = "STUB: not implemented"; return nil }
 
 var anEmptyPostingsIterator = &emptyPostingsIterator{}

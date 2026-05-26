@@ -14,10 +14,4 @@
 
 package tokenizer
 
-import (
-	"unicode"
-)
-
-func NewLetterTokenizer() *CharacterTokenizer {
-	return NewCharacterTokenizer(unicode.IsLetter)
-}
+func NewLetterTokenizer() *CharacterTokenizer { _ = "STUB: not implemented"; return nil }

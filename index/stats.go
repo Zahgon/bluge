@@ -14,22 +14,13 @@
 
 package index
 
-import (
-	"sync/atomic"
-)
-
 func (s *Writer) Stats() Stats {
+	_ = "STUB: not implemented"
 	// copy current stats
-	rv := s.stats
-
-	// add some computed values
-	numFilesOnDisk, numBytesUsedDisk := s.directory.Stats()
-
-	rv.CurOnDiskBytes = numBytesUsedDisk
-	rv.CurOnDiskFiles = numFilesOnDisk
-
-	return s.stats
+	return *new(Stats)
 }
+
+// add some computed values
 
 // Stats tracks statistics about the index, fields that are
 // prefixed like CurXxxx are gauges (can go up and down),
@@ -152,8 +143,4 @@ type Stats struct {
 	analysisBytesRemoved  uint64
 }
 
-func (s *Writer) numEventsBlocking() int {
-	eventsReturned := atomic.LoadUint64(&s.stats.TotEventReturned)
-	eventsFired := atomic.LoadUint64(&s.stats.TotEventFired)
-	return int(eventsFired - eventsReturned)
-}
+func (s *Writer) numEventsBlocking() int { _ = "STUB: not implemented"; return 0 }

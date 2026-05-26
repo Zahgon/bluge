@@ -15,54 +15,19 @@
 package search
 
 func MergeLocations(locations []FieldTermLocationMap) FieldTermLocationMap {
-	rv := locations[0]
-
-	for i := 1; i < len(locations); i++ {
-		nextLocations := locations[i]
-		for field, termLocationMap := range nextLocations {
-			rvTermLocationMap, rvHasField := rv[field]
-			if rvHasField {
-				rv[field] = MergeTermLocationMaps(rvTermLocationMap, termLocationMap)
-			} else {
-				rv[field] = termLocationMap
-			}
-		}
-	}
-
-	return rv
+	_ = "STUB: not implemented"
+	return *new(FieldTermLocationMap)
 }
 
 func MergeTermLocationMaps(rv, other TermLocationMap) TermLocationMap {
-	for term, locationMap := range other {
-		// for a given term/document there cannot be different locations
-		// if they came back from different clauses, overwrite is ok
-		rv[term] = locationMap
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return *new(TermLocationMap)
 }
 
+// for a given term/document there cannot be different locations
+// if they came back from different clauses, overwrite is ok
+
 func MergeFieldTermLocations(dest []FieldTermLocation, matches []*DocumentMatch) []FieldTermLocation {
-	n := len(dest)
-	for _, dm := range matches {
-		n += len(dm.FieldTermLocations)
-	}
-	if cap(dest) < n {
-		dest = append(make([]FieldTermLocation, 0, n), dest...)
-	}
-
-	for _, dm := range matches {
-		for _, ftl := range dm.FieldTermLocations {
-			dest = append(dest, FieldTermLocation{
-				Field: ftl.Field,
-				Term:  ftl.Term,
-				Location: Location{
-					Pos:   ftl.Location.Pos,
-					Start: ftl.Location.Start,
-					End:   ftl.Location.End,
-				},
-			})
-		}
-	}
-
-	return dest
+	_ = "STUB: not implemented"
+	return nil
 }

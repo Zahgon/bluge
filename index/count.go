@@ -15,7 +15,6 @@
 package index
 
 import (
-	"hash/crc32"
 	"io"
 )
 
@@ -28,31 +27,28 @@ type countHashWriter struct {
 }
 
 // newCountHashWriter returns a countHashWriter which wraps the provided Writer
-func newCountHashWriter(w io.Writer) *countHashWriter {
-	return &countHashWriter{w: w}
-}
+func newCountHashWriter(w io.Writer) *countHashWriter { _ = "STUB: not implemented"; return nil }
 
 // Write writes the provided bytes to the wrapped writer,
 // counts the bytes and updates the hash
-func (c *countHashWriter) Write(b []byte) (int, error) {
-	n, err := c.w.Write(b)
-	c.crc = crc32.Update(c.crc, crc32.IEEETable, b[:n])
-	c.n += n
-	return n, err
-}
+func (c *countHashWriter) Write(b []byte) (int, error) { _ = "STUB: not implemented"; return 0, nil }
 
 // Count returns the number of bytes written
 func (c *countHashWriter) Count() int {
-	return c.n
+	_ = "STUB: not implemented"
+
+	// Sum32 returns the CRC-32 hash of the content written to this writer
+	return 0
 }
 
-// Sum32 returns the CRC-32 hash of the content written to this writer
 func (c *countHashWriter) Sum32() uint32 {
-	return c.crc
+	_ = "STUB: not implemented"
+
+	// countHashWriter is a wrapper around a Reader which counts the number of
+	// bytes which have been read and computes a crc32 hash
+	return 0
 }
 
-// countHashWriter is a wrapper around a Reader which counts the number of
-// bytes which have been read and computes a crc32 hash
 type countHashReader struct {
 	r   io.Reader
 	crc uint32
@@ -60,24 +56,20 @@ type countHashReader struct {
 }
 
 // newCountHashReader returns a countHashReader which wraps the provided Reader
-func newCountHashReader(r io.Reader) *countHashReader {
-	return &countHashReader{r: r}
-}
+func newCountHashReader(r io.Reader) *countHashReader { _ = "STUB: not implemented"; return nil }
 
 // Read reads from the wrapped reader, counts the bytes and updates the hash
 func (c *countHashReader) Read(p []byte) (n int, err error) {
-	n, err = c.r.Read(p)
-	c.n += n
-	c.crc = crc32.Update(c.crc, crc32.IEEETable, p[:n])
-	return n, err
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
 // Count returns the number of bytes written
 func (c *countHashReader) Count() int {
-	return c.n
+	_ = "STUB: not implemented"
+
+	// Sum32 returns the CRC-32 hash of the content written to this writer
+	return 0
 }
 
-// Sum32 returns the CRC-32 hash of the content written to this writer
-func (c *countHashReader) Sum32() uint32 {
-	return c.crc
-}
+func (c *countHashReader) Sum32() uint32 { _ = "STUB: not implemented"; return 0 }

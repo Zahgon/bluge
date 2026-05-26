@@ -28,69 +28,39 @@ type KeepNLatestDeletionPolicy struct {
 }
 
 func NewKeepNLatestDeletionPolicy(n int) *KeepNLatestDeletionPolicy {
-	return &KeepNLatestDeletionPolicy{
-		n:                 n,
-		liveSegments:      make(map[uint64]map[uint64]struct{}),
-		knownSegmentFiles: make(map[uint64]struct{}),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (p *KeepNLatestDeletionPolicy) Commit(snapshot *Snapshot) {
+	_ = "STUB: not implemented"
 	// build map of segments in this snapshot
-	snapshotSegments := make(map[uint64]struct{})
-	for _, segment := range snapshot.segment {
-		snapshotSegments[segment.id] = struct{}{}
-		p.knownSegmentFiles[segment.id] = struct{}{}
-	}
-
-	// add new epoch to the end
-	p.liveEpochs = append(p.liveEpochs, snapshot.epoch)
-	p.liveSegments[snapshot.epoch] = snapshotSegments
-
-	// trim off epochs no longer needed and track separately
-	if len(p.liveEpochs) > p.n {
-		newlyDeletable := p.liveEpochs[:len(p.liveEpochs)-p.n]
-		p.liveEpochs = p.liveEpochs[len(p.liveEpochs)-p.n:]
-		p.deletableEpochs = append(p.deletableEpochs, newlyDeletable...)
-	}
+	return
 }
 
+// add new epoch to the end
+
+// trim off epochs no longer needed and track separately
+
 func (p *KeepNLatestDeletionPolicy) Cleanup(dir Directory) error {
-	p.cleanupSnapshots(dir)
-	p.cleanupSegments(dir)
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (p *KeepNLatestDeletionPolicy) cleanupSnapshots(dir Directory) {
-	var remainingEpochs []uint64
-	for _, deletableEpoch := range p.deletableEpochs {
-		err := dir.Remove(ItemKindSnapshot, deletableEpoch)
-		if err != nil {
-			remainingEpochs = append(remainingEpochs, deletableEpoch)
-		} else {
-			delete(p.liveSegments, deletableEpoch)
-		}
-	}
-	p.deletableEpochs = remainingEpochs
+	_ = "STUB: not implemented"
+	return
 }
 
 func (p *KeepNLatestDeletionPolicy) cleanupSegments(dir Directory) {
-OUTER:
-	for segmentID := range p.knownSegmentFiles {
-		// check all of the live snapshots and see if this file is needed
-		for _, segmentInSnapshot := range p.liveSegments {
-			if _, ok := segmentInSnapshot[segmentID]; ok {
-				// segment is still in use
-				continue OUTER
-			}
-		}
-
-		// file is no longer needed by anyone
-		err := dir.Remove(ItemKindSegment, segmentID)
-		if err != nil {
-			// unable to remove, we'll try again next time
-			continue
-		}
-		delete(p.knownSegmentFiles, segmentID)
-	}
+	_ = "STUB: not implemented"
+	return
 }
+
+// check all of the live snapshots and see if this file is needed
+
+// segment is still in use
+
+// file is no longer needed by anyone
+
+// unable to remove, we'll try again next time

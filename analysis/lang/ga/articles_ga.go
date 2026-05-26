@@ -13,8 +13,4 @@ m
 b
 `)
 
-func Articles() analysis.TokenMap {
-	rv := analysis.NewTokenMap()
-	rv.LoadBytes(IrishArticles)
-	return rv
-}
+func Articles() analysis.TokenMap { _ = "STUB: not implemented"; return *new(analysis.TokenMap) }

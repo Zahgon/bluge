@@ -15,8 +15,6 @@
 package tokenizer
 
 import (
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -27,47 +25,17 @@ type CharacterTokenizer struct {
 }
 
 func NewCharacterTokenizer(f IsTokenRune) *CharacterTokenizer {
-	return &CharacterTokenizer{
-		isTokenRun: f,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *CharacterTokenizer) Tokenize(input []byte) analysis.TokenStream {
-	rv := make(analysis.TokenStream, 0, 1024)
-
-	offset := 0
-	start := 0
-	end := 0
-	for currRune, size := utf8.DecodeRune(input[offset:]); currRune != utf8.RuneError; currRune, size = utf8.DecodeRune(input[offset:]) {
-		isToken := c.isTokenRun(currRune)
-		if isToken {
-			end = offset + size
-		} else {
-			if end-start > 0 {
-				// build token
-				rv = append(rv, &analysis.Token{
-					Term:         input[start:end],
-					Start:        start,
-					End:          end,
-					PositionIncr: 1,
-					Type:         analysis.AlphaNumeric,
-				})
-			}
-			start = offset + size
-			end = start
-		}
-		offset += size
-	}
-	// if we ended in the middle of a token, finish it
-	if end-start > 0 {
-		// build token
-		rv = append(rv, &analysis.Token{
-			Term:         input[start:end],
-			Start:        start,
-			End:          end,
-			PositionIncr: 1,
-			Type:         analysis.AlphaNumeric,
-		})
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
+
+// build token
+
+// if we ended in the middle of a token, finish it
+
+// build token

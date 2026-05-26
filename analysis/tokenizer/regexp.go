@@ -16,7 +16,6 @@ package tokenizer
 
 import (
 	"regexp"
-	"strconv"
 
 	"github.com/blugelabs/bluge/analysis"
 )
@@ -27,38 +26,14 @@ type RegexpTokenizer struct {
 	r *regexp.Regexp
 }
 
-func NewRegexpTokenizer(r *regexp.Regexp) *RegexpTokenizer {
-	return &RegexpTokenizer{
-		r: r,
-	}
-}
+func NewRegexpTokenizer(r *regexp.Regexp) *RegexpTokenizer { _ = "STUB: not implemented"; return nil }
 
 func (rt *RegexpTokenizer) Tokenize(input []byte) analysis.TokenStream {
-	matches := rt.r.FindAllIndex(input, -1)
-	rv := make(analysis.TokenStream, 0, len(matches))
-	for _, match := range matches {
-		matchBytes := input[match[0]:match[1]]
-		if match[1]-match[0] > 0 {
-			token := analysis.Token{
-				Term:         matchBytes,
-				Start:        match[0],
-				End:          match[1],
-				PositionIncr: 1,
-				Type:         detectTokenType(matchBytes),
-			}
-			rv = append(rv, &token)
-		}
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
 func detectTokenType(termBytes []byte) analysis.TokenType {
-	if IdeographRegexp.Match(termBytes) {
-		return analysis.Ideographic
-	}
-	_, err := strconv.ParseFloat(string(termBytes), 64)
-	if err == nil {
-		return analysis.Numeric
-	}
-	return analysis.AlphaNumeric
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenType)
 }

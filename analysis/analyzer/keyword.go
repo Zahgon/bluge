@@ -16,11 +16,6 @@ package analyzer
 
 import (
 	"github.com/blugelabs/bluge/analysis"
-	"github.com/blugelabs/bluge/analysis/tokenizer"
 )
 
-func NewKeywordAnalyzer() *analysis.Analyzer {
-	return &analysis.Analyzer{
-		Tokenizer: tokenizer.NewSingleTokenTokenizer(),
-	}
-}
+func NewKeywordAnalyzer() *analysis.Analyzer { _ = "STUB: not implemented"; return nil }

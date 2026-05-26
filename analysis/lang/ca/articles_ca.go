@@ -18,8 +18,4 @@ s
 t
 `)
 
-func Articles() analysis.TokenMap {
-	rv := analysis.NewTokenMap()
-	rv.LoadBytes(CatalanArticles)
-	return rv
-}
+func Articles() analysis.TokenMap { _ = "STUB: not implemented"; return *new(analysis.TokenMap) }

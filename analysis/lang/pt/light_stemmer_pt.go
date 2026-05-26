@@ -15,168 +15,21 @@
 package pt
 
 import (
-	"bytes"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type PortugueseLightStemmerFilter struct {
 }
 
-func LightStemmerFilter() *PortugueseLightStemmerFilter {
-	return &PortugueseLightStemmerFilter{}
-}
+func LightStemmerFilter() *PortugueseLightStemmerFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *PortugueseLightStemmerFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		runes := bytes.Runes(token.Term)
-		runes = stem(runes)
-		token.Term = analysis.BuildTermFromRunes(runes)
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func stem(input []rune) []rune {
-	inputLen := len(input)
+func stem(input []rune) []rune { _ = "STUB: not implemented"; return nil }
 
-	if inputLen < 4 {
-		return input
-	}
+func removeSuffix(input []rune) []rune { _ = "STUB: not implemented"; return nil }
 
-	input = removeSuffix(input)
-	inputLen = len(input)
-
-	if inputLen > 3 && input[inputLen-1] == 'a' {
-		input = normFeminine(input)
-		inputLen = len(input)
-	}
-
-	if inputLen > 4 {
-		switch input[inputLen-1] {
-		case 'e', 'a', 'o':
-			input = input[0 : inputLen-1]
-			inputLen = len(input)
-		}
-	}
-
-	for i := 0; i < inputLen; i++ {
-		switch input[i] {
-		case 'à', 'á', 'â', 'ä', 'ã':
-			input[i] = 'a'
-		case 'ò', 'ó', 'ô', 'ö', 'õ':
-			input[i] = 'o'
-		case 'è', 'é', 'ê', 'ë':
-			input[i] = 'e'
-		case 'ù', 'ú', 'û', 'ü':
-			input[i] = 'u'
-		case 'ì', 'í', 'î', 'ï':
-			input[i] = 'i'
-		case 'ç':
-			input[i] = 'c'
-		}
-	}
-
-	return input
-}
-
-func removeSuffix(input []rune) []rune {
-	inputLen := len(input)
-
-	if inputLen > 4 && analysis.RunesEndsWith(input, "es") {
-		switch input[inputLen-3] {
-		case 'r', 's', 'l', 'z':
-			return input[0 : inputLen-2]
-		}
-	}
-
-	if inputLen > 3 && analysis.RunesEndsWith(input, "ns") {
-		input[inputLen-2] = 'm'
-		return input[0 : inputLen-1]
-	}
-
-	if inputLen > 4 && (analysis.RunesEndsWith(input, "eis") || analysis.RunesEndsWith(input, "éis")) {
-		input[inputLen-3] = 'e'
-		input[inputLen-2] = 'l'
-		return input[0 : inputLen-1]
-	}
-
-	if inputLen > 4 && analysis.RunesEndsWith(input, "ais") {
-		input[inputLen-2] = 'l'
-		return input[0 : inputLen-1]
-	}
-
-	if inputLen > 4 && analysis.RunesEndsWith(input, "óis") {
-		input[inputLen-3] = 'o'
-		input[inputLen-2] = 'l'
-		return input[0 : inputLen-1]
-	}
-
-	if inputLen > 4 && analysis.RunesEndsWith(input, "is") {
-		input[inputLen-1] = 'l'
-		return input
-	}
-
-	if inputLen > 3 &&
-		(analysis.RunesEndsWith(input, "ões") ||
-			analysis.RunesEndsWith(input, "ães")) {
-		input = input[0 : inputLen-1]
-		inputLen = len(input)
-		input[inputLen-2] = 'ã'
-		input[inputLen-1] = 'o'
-		return input
-	}
-
-	if inputLen > 6 && analysis.RunesEndsWith(input, "mente") {
-		return input[0 : inputLen-5]
-	}
-
-	if inputLen > 3 && input[inputLen-1] == 's' {
-		return input[0 : inputLen-1]
-	}
-	return input
-}
-
-func normFeminine(input []rune) []rune {
-	inputLen := len(input)
-
-	if inputLen > 7 &&
-		(analysis.RunesEndsWith(input, "inha") ||
-			analysis.RunesEndsWith(input, "iaca") ||
-			analysis.RunesEndsWith(input, "eira")) {
-		input[inputLen-1] = 'o'
-		return input
-	}
-
-	if inputLen > 6 {
-		if analysis.RunesEndsWith(input, "osa") ||
-			analysis.RunesEndsWith(input, "ica") ||
-			analysis.RunesEndsWith(input, "ida") ||
-			analysis.RunesEndsWith(input, "ada") ||
-			analysis.RunesEndsWith(input, "iva") ||
-			analysis.RunesEndsWith(input, "ama") {
-			input[inputLen-1] = 'o'
-			return input
-		}
-
-		if analysis.RunesEndsWith(input, "ona") {
-			input[inputLen-3] = 'ã'
-			input[inputLen-2] = 'o'
-			return input[0 : inputLen-1]
-		}
-
-		if analysis.RunesEndsWith(input, "ora") {
-			return input[0 : inputLen-1]
-		}
-
-		if analysis.RunesEndsWith(input, "esa") {
-			input[inputLen-3] = 'ê'
-			return input[0 : inputLen-1]
-		}
-
-		if analysis.RunesEndsWith(input, "na") {
-			input[inputLen-1] = 'o'
-			return input
-		}
-	}
-	return input
-}
+func normFeminine(input []rune) []rune { _ = "STUB: not implemented"; return nil }

@@ -20,6 +20,4 @@ import (
 
 var htmlCharFilterRegexp = regexp.MustCompile(`</?[!\w]+((\s+\w+(\s*=\s*(?:".*?"|'.*?'|[^'">\s]+))?)+\s*|\s*)/?>`)
 
-func NewHTMLCharFilter() *RegexpCharFilter {
-	return NewRegexpCharFilter(htmlCharFilterRegexp, []byte(" "))
-}
+func NewHTMLCharFilter() *RegexpCharFilter { _ = "STUB: not implemented"; return nil }

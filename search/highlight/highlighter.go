@@ -26,14 +26,7 @@ type Fragment struct {
 	Index int // used by heap
 }
 
-func (f *Fragment) Overlaps(other *Fragment) bool {
-	if other.Start >= f.Start && other.Start < f.End {
-		return true
-	} else if f.Start >= other.Start && f.Start < other.End {
-		return true
-	}
-	return false
-}
+func (f *Fragment) Overlaps(other *Fragment) bool { _ = "STUB: not implemented"; return false }
 
 type Fragmenter interface {
 	Fragment([]byte, TermLocations) []*Fragment

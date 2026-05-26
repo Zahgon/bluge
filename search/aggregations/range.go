@@ -15,8 +15,6 @@
 package aggregations
 
 import (
-	"fmt"
-
 	"github.com/blugelabs/bluge/search"
 )
 
@@ -27,44 +25,25 @@ type RangeAggregation struct {
 }
 
 func Ranges(src search.NumericValuesSource) *RangeAggregation {
-	return &RangeAggregation{
-		src: src,
-		aggregations: map[string]search.Aggregation{
-			"count": CountMatches(),
-		},
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (a *RangeAggregation) Fields() []string {
-	return a.src.Fields()
-}
+func (a *RangeAggregation) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (a *RangeAggregation) AddRange(rang *NumericRange) *RangeAggregation {
-	a.ranges = append(a.ranges, rang)
-	return a
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (a *RangeAggregation) AddAggregation(name string, agg search.Aggregation) *RangeAggregation {
-	a.aggregations[name] = agg
-	return a
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (a *RangeAggregation) Calculator() search.Calculator {
-	rv := &RangeCalculator{
-		src:    a.src,
-		ranges: a.ranges,
-	}
-
-	for _, rang := range a.ranges {
-		bucketName := rang.name
-		if bucketName == "" {
-			bucketName = fmt.Sprintf("[%f,%f)", rang.low, rang.high)
-		}
-		newBucket := search.NewBucket(bucketName, a.aggregations)
-		rv.bucketCalculators = append(rv.bucketCalculators, newBucket)
-	}
-
-	return rv
+	_ = "STUB: not implemented"
+	return *new(search.Calculator)
 }
 
 type RangeCalculator struct {
@@ -73,35 +52,13 @@ type RangeCalculator struct {
 	bucketCalculators []*search.Bucket
 }
 
-func (b *RangeCalculator) Consume(d *search.DocumentMatch) {
-	for _, val := range b.src.Numbers(d) {
-		for i, rang := range b.ranges {
-			if val >= rang.low && val < rang.high {
-				b.bucketCalculators[i].Consume(d)
-			}
-		}
-	}
-}
+func (b *RangeCalculator) Consume(d *search.DocumentMatch) { _ = "STUB: not implemented"; return }
 
-func (b *RangeCalculator) Merge(other search.Calculator) {
-	if other, ok := other.(*RangeCalculator); ok {
-		if len(b.bucketCalculators) == len(other.bucketCalculators) {
-			for i := range b.bucketCalculators {
-				b.bucketCalculators[i].Merge(other.bucketCalculators[i])
-			}
-		}
-	}
-}
+func (b *RangeCalculator) Merge(other search.Calculator) { _ = "STUB: not implemented"; return }
 
-func (b *RangeCalculator) Finish() {
-	for _, rang := range b.bucketCalculators {
-		rang.Finish()
-	}
-}
+func (b *RangeCalculator) Finish() { _ = "STUB: not implemented"; return }
 
-func (b *RangeCalculator) Buckets() []*search.Bucket {
-	return b.bucketCalculators
-}
+func (b *RangeCalculator) Buckets() []*search.Bucket { _ = "STUB: not implemented"; return nil }
 
 type NumericRange struct {
 	name string
@@ -109,17 +66,9 @@ type NumericRange struct {
 	high float64
 }
 
-func Range(low, high float64) *NumericRange {
-	return &NumericRange{
-		low:  low,
-		high: high,
-	}
-}
+func Range(low, high float64) *NumericRange { _ = "STUB: not implemented"; return nil }
 
 func NamedRange(name string, low, high float64) *NumericRange {
-	return &NumericRange{
-		name: name,
-		low:  low,
-		high: high,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }

@@ -30,26 +30,17 @@ type DefaultLockedFile struct {
 }
 
 func OpenExclusive(path string, flag int, perm os.FileMode) (LockedFile, error) {
-	return open(path, flag, perm, true)
+	_ = "STUB: not implemented"
+	return *new(LockedFile), nil
 }
 
 func OpenShared(path string, flag int, perm os.FileMode) (LockedFile, error) {
-	return open(path, flag, perm, false)
+	_ = "STUB: not implemented"
+	return *new(LockedFile), nil
 }
 
-func (e *DefaultLockedFile) File() *os.File {
-	return e.f
-}
+func (e *DefaultLockedFile) File() *os.File { _ = "STUB: not implemented"; return nil }
 
-func (e *DefaultLockedFile) Exclusive() bool {
-	return e.exclusive
-}
+func (e *DefaultLockedFile) Exclusive() bool { _ = "STUB: not implemented"; return false }
 
-func (e *DefaultLockedFile) Close() error {
-	err := e.unlock()
-	err2 := e.f.Close()
-	if err2 != nil && err == nil {
-		err = err2
-	}
-	return err
-}
+func (e *DefaultLockedFile) Close() error { _ = "STUB: not implemented"; return nil }

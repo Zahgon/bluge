@@ -19,30 +19,11 @@ package lock
 
 import (
 	"os"
-
-	"golang.org/x/sys/unix"
 )
 
 func open(path string, flag int, perm os.FileMode, exclusive bool) (LockedFile, error) {
-	f, err := os.OpenFile(path, flag, perm)
-	if err != nil {
-		return nil, err
-	}
-	how := unix.LOCK_SH | unix.LOCK_NB
-	if exclusive {
-		how = unix.LOCK_EX | unix.LOCK_NB
-	}
-	err = unix.Flock(int(f.Fd()), how)
-	if err != nil {
-		_ = f.Close()
-		return nil, err
-	}
-	return &DefaultLockedFile{
-		f:         f,
-		exclusive: exclusive,
-	}, nil
+	_ = "STUB: not implemented"
+	return *new(LockedFile), nil
 }
 
-func (e *DefaultLockedFile) unlock() error {
-	return nil
-}
+func (e *DefaultLockedFile) unlock() error { _ = "STUB: not implemented"; return nil }

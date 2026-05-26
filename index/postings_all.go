@@ -15,8 +15,6 @@
 package index
 
 import (
-	"fmt"
-
 	segment "github.com/blugelabs/bluge_segment_api"
 
 	"github.com/RoaringBitmap/roaring"
@@ -30,83 +28,47 @@ type postingsIteratorAll struct {
 	preAlloc virtualPosting
 }
 
-func (i *postingsIteratorAll) Size() int {
-	return reflectStaticSizeIndexSnapshotDocIDReader + sizeOfPtr
-}
+func (i *postingsIteratorAll) Size() int { _ = "STUB: not implemented"; return 0 }
 
 func (i *postingsIteratorAll) Next() (segment.Posting, error) {
-	for i.segmentOffset < len(i.iterators) {
-		if !i.iterators[i.segmentOffset].HasNext() {
-			i.segmentOffset++
-			continue
-		}
-		next := i.iterators[i.segmentOffset].Next()
-		// make segment number into global number by adding offset
-		globalOffset := i.snapshot.offsets[i.segmentOffset]
-		i.preAlloc.number = uint64(next) + globalOffset
-		return &i.preAlloc, nil
-	}
-	return nil, nil
+	_ = "STUB: not implemented"
+	return *new(segment.Posting), nil
 }
+
+// make segment number into global number by adding offset
 
 func (i *postingsIteratorAll) Advance(number uint64) (segment.Posting, error) {
-	segIndex, localDocNum := i.snapshot.segmentIndexAndLocalDocNumFromGlobal(number)
-	if segIndex >= len(i.snapshot.segment) {
-		return nil, fmt.Errorf("computed segment index %d out of bounds %d",
-			segIndex, len(i.snapshot.segment))
-	}
-	// skip directly to the target segment
-	i.segmentOffset = segIndex
-
-	// now advance within this segment
-	i.iterators[i.segmentOffset].AdvanceIfNeeded(uint32(localDocNum))
-
-	// let next do the rest of the work for us
-	return i.Next()
+	_ = "STUB: not implemented"
+	return *new(segment.Posting), nil
 }
 
-func (i *postingsIteratorAll) Count() uint64 {
-	rv, _ := i.snapshot.Count()
-	return rv
-}
+// skip directly to the target segment
 
-func (i *postingsIteratorAll) Close() error {
-	return nil
-}
+// now advance within this segment
 
-func (i *postingsIteratorAll) Empty() bool {
-	return i.Count() == 0
-}
+// let next do the rest of the work for us
+
+func (i *postingsIteratorAll) Count() uint64 { _ = "STUB: not implemented"; return 0 }
+
+func (i *postingsIteratorAll) Close() error { _ = "STUB: not implemented"; return nil }
+
+func (i *postingsIteratorAll) Empty() bool { _ = "STUB: not implemented"; return false }
 
 type virtualPosting struct {
 	term   string
 	number uint64
 }
 
-func (v *virtualPosting) Term() string {
-	return v.term
-}
+func (v *virtualPosting) Term() string { _ = "STUB: not implemented"; return "" }
 
-func (v *virtualPosting) Number() uint64 {
-	return v.number
-}
+func (v *virtualPosting) Number() uint64 { _ = "STUB: not implemented"; return 0 }
 
-func (v *virtualPosting) SetNumber(n uint64) {
-	v.number = n
-}
+func (v *virtualPosting) SetNumber(n uint64) { _ = "STUB: not implemented"; return }
 
-func (v *virtualPosting) Frequency() int {
-	return 1
-}
+func (v *virtualPosting) Frequency() int { _ = "STUB: not implemented"; return 0 }
 
-func (v *virtualPosting) Norm() float64 {
-	return 1
-}
+func (v *virtualPosting) Norm() float64 { _ = "STUB: not implemented"; return 0 }
 
-func (v *virtualPosting) Locations() []segment.Location {
-	return nil
-}
+func (v *virtualPosting) Locations() []segment.Location { _ = "STUB: not implemented"; return nil }
 
-func (v *virtualPosting) Size() int {
-	return 0
-}
+func (v *virtualPosting) Size() int { _ = "STUB: not implemented"; return 0 }

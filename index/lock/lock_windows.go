@@ -16,33 +16,11 @@ package lock
 
 import (
 	"os"
-
-	"golang.org/x/sys/windows"
 )
 
 func open(path string, flag int, perm os.FileMode, exclusive bool) (LockedFile, error) {
-	f, err := os.OpenFile(path, flag, perm)
-	if err != nil {
-		return nil, err
-	}
-
-	lockFlags := uint32(windows.LOCKFILE_FAIL_IMMEDIATELY)
-	if exclusive {
-		lockFlags |= uint32(windows.LOCKFILE_EXCLUSIVE_LOCK)
-	}
-
-	err = windows.LockFileEx(windows.Handle(f.Fd()), lockFlags, 0, 1, 0, &windows.Overlapped{})
-	if err != nil {
-		_ = f.Close()
-		return nil, err
-	}
-
-	return &DefaultLockedFile{
-		f:         f,
-		exclusive: exclusive,
-	}, nil
+	_ = "STUB: not implemented"
+	return *new(LockedFile), nil
 }
 
-func (e *DefaultLockedFile) unlock() error {
-	return windows.UnlockFileEx(windows.Handle(e.f.Fd()), 0, 1, 0, &windows.Overlapped{})
-}
+func (e *DefaultLockedFile) unlock() error { _ = "STUB: not implemented"; return nil }

@@ -24,12 +24,8 @@ type RegexpCharFilter struct {
 }
 
 func NewRegexpCharFilter(r *regexp.Regexp, replacement []byte) *RegexpCharFilter {
-	return &RegexpCharFilter{
-		r:           r,
-		replacement: replacement,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (s *RegexpCharFilter) Filter(input []byte) []byte {
-	return s.r.ReplaceAll(input, s.replacement)
-}
+func (s *RegexpCharFilter) Filter(input []byte) []byte { _ = "STUB: not implemented"; return nil }

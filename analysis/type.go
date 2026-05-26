@@ -14,10 +14,6 @@
 
 package analysis
 
-import (
-	"fmt"
-)
-
 type CharFilter interface {
 	Filter([]byte) []byte
 }
@@ -52,9 +48,7 @@ type Token struct {
 	KeyWord      bool
 }
 
-func (t *Token) String() string {
-	return fmt.Sprintf("Start: %d  End: %d  PositionIncr: %d  Token: %s  Type: %d", t.Start, t.End, t.PositionIncr, string(t.Term), t.Type)
-}
+func (t *Token) String() string { _ = "STUB: not implemented"; return "" }
 
 type TokenStream []*Token
 
@@ -76,16 +70,6 @@ type Analyzer struct {
 }
 
 func (a *Analyzer) Analyze(input []byte) TokenStream {
-	if a.CharFilters != nil {
-		for _, cf := range a.CharFilters {
-			input = cf.Filter(input)
-		}
-	}
-	tokens := a.Tokenizer.Tokenize(input)
-	if a.TokenFilters != nil {
-		for _, tf := range a.TokenFilters {
-			tokens = tf.Filter(tokens)
-		}
-	}
-	return tokens
+	_ = "STUB: not implemented"
+	return *new(TokenStream)
 }

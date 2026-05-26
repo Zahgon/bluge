@@ -15,9 +15,6 @@
 package ckb
 
 import (
-	"bytes"
-	"unicode"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -53,55 +50,11 @@ const (
 type SoraniNormalizeFilter struct {
 }
 
-func NormalizeFilter() *SoraniNormalizeFilter {
-	return &SoraniNormalizeFilter{}
-}
+func NormalizeFilter() *SoraniNormalizeFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *SoraniNormalizeFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		term := normalize(token.Term)
-		token.Term = term
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func normalize(input []byte) []byte {
-	runes := bytes.Runes(input)
-	for i := 0; i < len(runes); i++ {
-		switch runes[i] {
-		case Yeh, DotlessYeh:
-			runes[i] = FarsiYeh
-		case Kaf:
-			runes[i] = Keheh
-		case Zwnj:
-			if i > 0 && runes[i-1] == Heh {
-				runes[i-1] = Ae
-			}
-			runes = analysis.DeleteRune(runes, i)
-			i--
-		case Heh:
-			if i == len(runes)-1 {
-				runes[i] = Ae
-			}
-		case TehMarbuta:
-			runes[i] = Ae
-		case HehDoachashmee:
-			runes[i] = Heh
-		case Reh:
-			if i == 0 {
-				runes[i] = Rreh
-			}
-		case RrehAbove:
-			runes[i] = Rreh
-		case Tatweel, Kasratan, Dammatan, Fathatan, Fatha, Damma, Kasra, Shadda, Sukun:
-			runes = analysis.DeleteRune(runes, i)
-			i--
-		default:
-			if unicode.In(runes[i], unicode.Cf) {
-				runes = analysis.DeleteRune(runes, i)
-				i--
-			}
-		}
-	}
-	return analysis.BuildTermFromRunes(runes)
-}
+func normalize(input []byte) []byte { _ = "STUB: not implemented"; return nil }

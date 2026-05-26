@@ -15,8 +15,6 @@
 package ar
 
 import (
-	"bytes"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -43,32 +41,11 @@ const (
 type ArabicNormalizeFilter struct {
 }
 
-func NormalizeFilter() *ArabicNormalizeFilter {
-	return &ArabicNormalizeFilter{}
-}
+func NormalizeFilter() *ArabicNormalizeFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *ArabicNormalizeFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		term := normalize(token.Term)
-		token.Term = term
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func normalize(input []byte) []byte {
-	runes := bytes.Runes(input)
-	for i := 0; i < len(runes); i++ {
-		switch runes[i] {
-		case AlefMadda, AlefHamzaAbove, AlefHamzaBelow:
-			runes[i] = Alef
-		case DotlessYeh:
-			runes[i] = Yeh
-		case TehMarbuta:
-			runes[i] = Heh
-		case Tatweel, Kasratan, Dammatan, Fathatan, Fatha, Damma, Kasra, Shadda, Sukun:
-			runes = analysis.DeleteRune(runes, i)
-			i--
-		}
-	}
-	return analysis.BuildTermFromRunes(runes)
-}
+func normalize(input []byte) []byte { _ = "STUB: not implemented"; return nil }

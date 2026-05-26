@@ -23,17 +23,11 @@ type KeyWordMarkerFilter struct {
 }
 
 func NewKeyWordMarkerFilter(keyWords analysis.TokenMap) *KeyWordMarkerFilter {
-	return &KeyWordMarkerFilter{
-		keyWords: keyWords,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (f *KeyWordMarkerFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		_, isKeyWord := f.keyWords[string(token.Term)]
-		if isKeyWord {
-			token.KeyWord = true
-		}
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }

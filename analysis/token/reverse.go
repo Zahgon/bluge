@@ -15,48 +15,18 @@
 package token
 
 import (
-	"unicode"
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type ReverseFilter struct{}
 
-func NewReverseFilter() *ReverseFilter {
-	return &ReverseFilter{}
-}
+func NewReverseFilter() *ReverseFilter { _ = "STUB: not implemented"; return nil }
 
 func (f *ReverseFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		token.Term = reverse(token.Term)
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
 // reverse(..) will generate a reversed version of the provided
 // unicode array and return it back to its caller.
-func reverse(s []byte) []byte {
-	cursorIn := 0
-	inputRunes := []rune(string(s))
-	cursorOut := len(s)
-	output := make([]byte, len(s))
-	for i := 0; i < len(inputRunes); {
-		wid := utf8.RuneLen(inputRunes[i])
-		i++
-		for i < len(inputRunes) {
-			r := inputRunes[i]
-			if unicode.Is(unicode.Mn, r) || unicode.Is(unicode.Me, r) || unicode.Is(unicode.Mc, r) {
-				wid += utf8.RuneLen(r)
-				i++
-			} else {
-				break
-			}
-		}
-		copy(output[cursorOut-wid:cursorOut], s[cursorIn:cursorIn+wid])
-		cursorIn += wid
-		cursorOut -= wid
-	}
-
-	return output
-}
+func reverse(s []byte) []byte { _ = "STUB: not implemented"; return nil }

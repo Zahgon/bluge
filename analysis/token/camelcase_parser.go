@@ -19,15 +19,8 @@ import (
 )
 
 func (p *Parser) buildTokenFromTerm(buffer []rune) *analysis.Token {
-	term := analysis.BuildTermFromRunes(buffer)
-	token := &analysis.Token{
-		Term:         term,
-		PositionIncr: 1,
-		Start:        p.index,
-		End:          p.index + len(term),
-	}
-	p.index += len(term)
-	return token
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Parser accepts a symbol and passes it to the current state (representing a class).
@@ -44,57 +37,19 @@ type Parser struct {
 	index     int
 }
 
-func NewParser(length, index int) *Parser {
-	return &Parser{
-		bufferLen: length,
-		buffer:    make([]rune, 0, length),
-		tokens:    make([]*analysis.Token, 0, length),
-		index:     index,
-	}
-}
+func NewParser(length, index int) *Parser { _ = "STUB: not implemented"; return nil }
 
-func (p *Parser) Push(sym rune, peek *rune) {
-	if p.current == nil {
-		// the start of parsing
-		p.current = p.NewState(sym)
-		p.buffer = append(p.buffer, sym)
-	} else if p.current.Member(sym, peek) {
-		// same state, just accumulate
-		p.buffer = append(p.buffer, sym)
-	} else {
-		// the old state is no more, thus convert the buffer
-		p.tokens = append(p.tokens, p.buildTokenFromTerm(p.buffer))
+func (p *Parser) Push(sym rune, peek *rune) { _ = "STUB: not implemented"; return }
 
-		// let the new state begin
-		p.current = p.NewState(sym)
-		p.buffer = make([]rune, 0, p.bufferLen)
-		p.buffer = append(p.buffer, sym)
-	}
-}
+// the start of parsing
+
+// same state, just accumulate
+
+// the old state is no more, thus convert the buffer
+
+// let the new state begin
 
 // Note. States have to have different starting symbols.
-func (p *Parser) NewState(sym rune) State {
-	var found State
+func (p *Parser) NewState(sym rune) State { _ = "STUB: not implemented"; return *new(State) }
 
-	found = &LowerCaseState{}
-	if found.StartSym(sym) {
-		return found
-	}
-
-	found = &UpperCaseState{}
-	if found.StartSym(sym) {
-		return found
-	}
-
-	found = &NumberCaseState{}
-	if found.StartSym(sym) {
-		return found
-	}
-
-	return &NonAlphaNumericCaseState{}
-}
-
-func (p *Parser) FlushTokens() []*analysis.Token {
-	p.tokens = append(p.tokens, p.buildTokenFromTerm(p.buffer))
-	return p.tokens
-}
+func (p *Parser) FlushTokens() []*analysis.Token { _ = "STUB: not implemented"; return nil }

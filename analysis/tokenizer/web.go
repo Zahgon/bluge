@@ -27,6 +27,4 @@ var exceptions = []string{email, url, twitterHandle, twitterHashtag}
 
 var exceptionsRegexp = regexp.MustCompile(strings.Join(exceptions, "|"))
 
-func NewWebTokenizer() *ExceptionsTokenizer {
-	return NewExceptionsTokenizer(exceptionsRegexp, NewUnicodeTokenizer())
-}
+func NewWebTokenizer() *ExceptionsTokenizer { _ = "STUB: not implemented"; return nil }

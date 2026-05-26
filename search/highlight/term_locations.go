@@ -15,8 +15,6 @@
 package highlight
 
 import (
-	"sort"
-
 	"github.com/blugelabs/bluge/search"
 )
 
@@ -27,51 +25,19 @@ type TermLocation struct {
 	End   int
 }
 
-func (tl *TermLocation) Overlaps(other *TermLocation) bool {
-	if other.Start >= tl.Start && other.Start < tl.End {
-		return true
-	} else if tl.Start >= other.Start && tl.Start < other.End {
-		return true
-	}
-	return false
-}
+func (tl *TermLocation) Overlaps(other *TermLocation) bool { _ = "STUB: not implemented"; return false }
 
 type TermLocations []*TermLocation
 
-func (t TermLocations) Len() int      { return len(t) }
-func (t TermLocations) Swap(i, j int) { t[i], t[j] = t[j], t[i] }
-func (t TermLocations) Less(i, j int) bool {
-	return t[i].Start < t[j].Start
-}
+func (t TermLocations) Len() int           { _ = "STUB: not implemented"; return 0 }
+func (t TermLocations) Swap(i, j int)      { _ = "STUB: not implemented"; return }
+func (t TermLocations) Less(i, j int) bool { _ = "STUB: not implemented"; return false }
 
-func (t TermLocations) MergeOverlapping() {
-	var lastTl *TermLocation
-	for i, tl := range t {
-		if lastTl == nil && tl != nil {
-			lastTl = tl
-		} else if lastTl != nil && tl != nil {
-			if lastTl.Overlaps(tl) {
-				// ok merge this with previous
-				lastTl.End = tl.End
-				t[i] = nil
-			}
-		}
-	}
-}
+func (t TermLocations) MergeOverlapping() { _ = "STUB: not implemented"; return }
+
+// ok merge this with previous
 
 func OrderTermLocations(tlm search.TermLocationMap) TermLocations {
-	rv := make(TermLocations, 0)
-	for term, locations := range tlm {
-		for _, location := range locations {
-			tl := TermLocation{
-				Term:  term,
-				Pos:   location.Pos,
-				Start: location.Start,
-				End:   location.End,
-			}
-			rv = append(rv, &tl)
-		}
-	}
-	sort.Sort(rv)
-	return rv
+	_ = "STUB: not implemented"
+	return *new(TermLocations)
 }

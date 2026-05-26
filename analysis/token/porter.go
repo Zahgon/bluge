@@ -15,26 +15,16 @@
 package token
 
 import (
-	"bytes"
-
-	"github.com/blevesearch/go-porterstemmer"
 	"github.com/blugelabs/bluge/analysis"
 )
 
 type PorterStemmer struct{}
 
-func NewPorterStemmer() *PorterStemmer {
-	return &PorterStemmer{}
-}
+func NewPorterStemmer() *PorterStemmer { _ = "STUB: not implemented"; return nil }
 
 func (s *PorterStemmer) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		// if it is not a protected keyword, stem it
-		if !token.KeyWord {
-			termRunes := bytes.Runes(token.Term)
-			stemmedRunes := porterstemmer.StemWithoutLowerCasing(termRunes)
-			token.Term = analysis.BuildTermFromRunes(stemmedRunes)
-		}
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
+
+// if it is not a protected keyword, stem it

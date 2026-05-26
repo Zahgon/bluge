@@ -22,18 +22,13 @@ import (
 
 type DurationMetric struct{}
 
-func Duration() *DurationMetric {
-	return &DurationMetric{}
-}
+func Duration() *DurationMetric { _ = "STUB: not implemented"; return nil }
 
-func (d *DurationMetric) Fields() []string {
-	return nil
-}
+func (d *DurationMetric) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (d *DurationMetric) Calculator() search.Calculator {
-	return &DurationCalculator{
-		origin: time.Now(),
-	}
+	_ = "STUB: not implemented"
+	return *new(search.Calculator)
 }
 
 type DurationCalculator struct {
@@ -41,14 +36,13 @@ type DurationCalculator struct {
 	since  time.Duration
 }
 
-func (d *DurationCalculator) Consume(*search.DocumentMatch) {}
+func (d *DurationCalculator) Consume(*search.DocumentMatch) { _ = "STUB: not implemented"; return }
 
-func (d *DurationCalculator) Finish() {
-	d.since = time.Since(d.origin)
-}
+func (d *DurationCalculator) Finish() { _ = "STUB: not implemented"; return }
 
-func (d *DurationCalculator) Merge(other search.Calculator) {}
+func (d *DurationCalculator) Merge(other search.Calculator) { _ = "STUB: not implemented"; return }
 
 func (d *DurationCalculator) Duration() time.Duration {
-	return d.since
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }

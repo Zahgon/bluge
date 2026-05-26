@@ -15,8 +15,6 @@
 package token
 
 import (
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -25,33 +23,9 @@ type LengthFilter struct {
 	max int
 }
 
-func NewLengthFilter(min, max int) *LengthFilter {
-	return &LengthFilter{
-		min: min,
-		max: max,
-	}
-}
+func NewLengthFilter(min, max int) *LengthFilter { _ = "STUB: not implemented"; return nil }
 
 func (f *LengthFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	rv := make(analysis.TokenStream, 0, len(input))
-
-	var skipped int
-	for _, token := range input {
-		wordLen := utf8.RuneCount(token.Term)
-		if f.min > 0 && f.min > wordLen {
-			skipped += token.PositionIncr
-			continue
-		}
-		if f.max > 0 && f.max < wordLen {
-			skipped += token.PositionIncr
-			continue
-		}
-		if skipped > 0 {
-			token.PositionIncr += skipped
-			skipped = 0
-		}
-		rv = append(rv, token)
-	}
-
-	return rv
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }

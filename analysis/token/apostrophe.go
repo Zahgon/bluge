@@ -15,8 +15,6 @@
 package token
 
 import (
-	"bytes"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -24,18 +22,11 @@ const Apostrophes = string(Apostrophe) + string(RightSingleQuotationMark)
 
 type ApostropheFilter struct{}
 
-func NewApostropheFilter() *ApostropheFilter {
-	return &ApostropheFilter{}
-}
+func NewApostropheFilter() *ApostropheFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *ApostropheFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		firstApostrophe := bytes.IndexAny(token.Term, Apostrophes)
-		if firstApostrophe >= 0 {
-			// found an apostrophe
-			token.Term = token.Term[0:firstApostrophe]
-		}
-	}
-
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
+
+// found an apostrophe

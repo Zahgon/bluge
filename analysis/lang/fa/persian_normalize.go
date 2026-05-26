@@ -15,8 +15,6 @@
 package fa
 
 import (
-	"bytes"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -35,32 +33,13 @@ const (
 type PersianNormalizeFilter struct {
 }
 
-func NormalizeFilter() *PersianNormalizeFilter {
-	return &PersianNormalizeFilter{}
-}
+func NormalizeFilter() *PersianNormalizeFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *PersianNormalizeFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		term := normalize(token.Term)
-		token.Term = term
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func normalize(input []byte) []byte {
-	runes := bytes.Runes(input)
-	for i := 0; i < len(runes); i++ {
-		switch runes[i] {
-		case FarsiYeh, YehBarree:
-			runes[i] = Yeh
-		case Keheh:
-			runes[i] = Kaf
-		case HehYeh, HehGoal:
-			runes[i] = Heh
-		case HamzaAbove: // necessary for HEH + HAMZA
-			runes = analysis.DeleteRune(runes, i)
-			i--
-		}
-	}
-	return analysis.BuildTermFromRunes(runes)
-}
+func normalize(input []byte) []byte { _ = "STUB: not implemented"; return nil }
+
+// necessary for HEH + HAMZA

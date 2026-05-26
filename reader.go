@@ -16,7 +16,6 @@ package bluge
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/blugelabs/bluge/index"
 
@@ -30,71 +29,34 @@ type Reader struct {
 	reader *index.Snapshot
 }
 
-func OpenReader(config Config) (*Reader, error) {
-	rv := &Reader{
-		config: config,
-	}
-	var err error
-	rv.reader, err = index.OpenReader(config.indexConfig)
-	if err != nil {
-		return nil, fmt.Errorf("error opening index: %w", err)
-	}
+func OpenReader(config Config) (*Reader, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	return rv, nil
-}
+func (r *Reader) Count() (count uint64, err error) { _ = "STUB: not implemented"; return 0, nil }
 
-func (r *Reader) Count() (count uint64, err error) {
-	return r.reader.Count()
-}
-
-func (r *Reader) Fields() (fields []string, err error) {
-	return r.reader.Fields()
-}
+func (r *Reader) Fields() (fields []string, err error) { _ = "STUB: not implemented"; return nil, nil }
 
 type StoredFieldVisitor func(field string, value []byte) bool
 
 func (r *Reader) VisitStoredFields(number uint64, visitor StoredFieldVisitor) error {
-	return r.reader.VisitStoredFields(number, segment.StoredFieldVisitor(visitor))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (r *Reader) Search(ctx context.Context, req SearchRequest) (search.DocumentMatchIterator, error) {
-	collector := req.Collector()
-	searcher, err := req.Searcher(r.reader, r.config)
-	if err != nil {
-		return nil, err
-	}
-
-	memNeeded := memNeededForSearch(searcher, collector)
-	if r.config.SearchStartFunc != nil {
-		err = r.config.SearchStartFunc(memNeeded)
-	}
-	if err != nil {
-		return nil, err
-	}
-	if r.config.SearchEndFunc != nil {
-		defer r.config.SearchEndFunc(memNeeded)
-	}
-
-	var dmItr search.DocumentMatchIterator
-	dmItr, err = collector.Collect(ctx, req.Aggregations(), searcher)
-	if err != nil {
-		return nil, err
-	}
-
-	// FIXME search stats on reader?
-
-	return dmItr, nil
+	_ = "STUB: not implemented"
+	return *new(search.DocumentMatchIterator), nil
 }
 
+// FIXME search stats on reader?
+
 func (r *Reader) DictionaryIterator(field string, automaton segment.Automaton, start, end []byte) (segment.DictionaryIterator, error) {
-	return r.reader.DictionaryIterator(field, automaton, start, end)
+	_ = "STUB: not implemented"
+	return *new(segment.DictionaryIterator), nil
 }
 
 func (r *Reader) Backup(path string, cancel chan struct{}) error {
-	dir := index.NewFileSystemDirectory(path)
-	return r.reader.Backup(dir, cancel)
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (r *Reader) Close() error {
-	return r.reader.Close()
-}
+func (r *Reader) Close() error { _ = "STUB: not implemented"; return nil }

@@ -14,8 +14,6 @@
 
 package index
 
-import segment "github.com/blugelabs/bluge_segment_api"
-
 type notificationChan chan struct{}
 
 type epochWatcher struct {
@@ -25,33 +23,13 @@ type epochWatcher struct {
 
 type epochWatchers []*epochWatcher
 
-func (e *epochWatchers) Add(watcher *epochWatcher) {
-	*e = append(*e, watcher)
-}
+func (e *epochWatchers) Add(watcher *epochWatcher) { _ = "STUB: not implemented"; return }
 
-func (e *epochWatchers) NotifySatisfiedWatchers(epoch uint64) {
-	var epochWatchersNext epochWatchers
-	for _, w := range *e {
-		if w.epoch < epoch {
-			close(w.notifyCh)
-		} else {
-			epochWatchersNext.Add(w)
-		}
-	}
-	*e = epochWatchersNext
-}
+func (e *epochWatchers) NotifySatisfiedWatchers(epoch uint64) { _ = "STUB: not implemented"; return }
 
 type watcherChan chan *epochWatcher
 
 func (w watcherChan) NotifyUsAfter(epoch uint64, closeCh chan struct{}) (*epochWatcher, error) {
-	ew := &epochWatcher{
-		epoch:    epoch,
-		notifyCh: make(notificationChan, 1),
-	}
-	select {
-	case <-closeCh:
-		return nil, segment.ErrClosed
-	case w <- ew:
-	}
-	return ew, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }

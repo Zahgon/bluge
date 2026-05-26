@@ -15,8 +15,6 @@
 package aggregations
 
 import (
-	"math"
-
 	"github.com/blugelabs/bluge/search"
 )
 
@@ -26,54 +24,22 @@ type SingleValueMetric struct {
 	compute SingleValueCalculatorFunc
 }
 
-func Sum(src search.NumericValuesSource) *SingleValueMetric {
-	return &SingleValueMetric{
-		src: src,
-		compute: func(s *SingleValueCalculator, val float64) {
-			s.val += val
-		},
-	}
-}
+func Sum(src search.NumericValuesSource) *SingleValueMetric { _ = "STUB: not implemented"; return nil }
 
-func Min(src search.NumericValuesSource) *SingleValueMetric {
-	return &SingleValueMetric{
-		init: math.Inf(1),
-		src:  src,
-		compute: func(s *SingleValueCalculator, val float64) {
-			if val < s.val {
-				s.val = val
-			}
-		},
-	}
-}
+func Min(src search.NumericValuesSource) *SingleValueMetric { _ = "STUB: not implemented"; return nil }
 
-func Max(src search.NumericValuesSource) *SingleValueMetric {
-	return MaxStartingAt(src, math.Inf(-1))
-}
+func Max(src search.NumericValuesSource) *SingleValueMetric { _ = "STUB: not implemented"; return nil }
 
 func MaxStartingAt(src search.NumericValuesSource, initial float64) *SingleValueMetric {
-	return &SingleValueMetric{
-		init: initial,
-		src:  src,
-		compute: func(s *SingleValueCalculator, val float64) {
-			if val > s.val {
-				s.val = val
-			}
-		},
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (s *SingleValueMetric) Fields() []string {
-	return s.src.Fields()
-}
+func (s *SingleValueMetric) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (s *SingleValueMetric) Calculator() search.Calculator {
-	rv := &SingleValueCalculator{
-		val:     s.init,
-		src:     s.src,
-		compute: s.compute,
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return *new(search.Calculator)
 }
 
 type SingleValueCalculatorFunc func(*SingleValueCalculator, float64)
@@ -84,56 +50,31 @@ type SingleValueCalculator struct {
 	compute SingleValueCalculatorFunc
 }
 
-func (s *SingleValueCalculator) Consume(d *search.DocumentMatch) {
-	for _, val := range s.src.Numbers(d) {
-		s.compute(s, val)
-	}
-}
+func (s *SingleValueCalculator) Consume(d *search.DocumentMatch) { _ = "STUB: not implemented"; return }
 
-func (s *SingleValueCalculator) Merge(other search.Calculator) {
-	if other, ok := other.(*SingleValueCalculator); ok {
-		s.compute(s, other.val)
-	}
-}
+func (s *SingleValueCalculator) Merge(other search.Calculator) { _ = "STUB: not implemented"; return }
 
-func (s *SingleValueCalculator) Finish() {}
+func (s *SingleValueCalculator) Finish() { _ = "STUB: not implemented"; return }
 
-func (s *SingleValueCalculator) Value() float64 {
-	return s.val
-}
+func (s *SingleValueCalculator) Value() float64 { _ = "STUB: not implemented"; return 0 }
 
 type WeightedAvgMetric struct {
 	src    search.NumericValuesSource
 	weight search.NumericValuesSource
 }
 
-func Avg(src search.NumericValuesSource) *WeightedAvgMetric {
-	return &WeightedAvgMetric{
-		src: src,
-	}
-}
+func Avg(src search.NumericValuesSource) *WeightedAvgMetric { _ = "STUB: not implemented"; return nil }
 
 func WeightedAvg(src, weight search.NumericValuesSource) *WeightedAvgMetric {
-	return &WeightedAvgMetric{
-		src:    src,
-		weight: weight,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (a *WeightedAvgMetric) Fields() []string {
-	rv := a.src.Fields()
-	if a.weight != nil {
-		rv = append(rv, a.weight.Fields()...)
-	}
-	return rv
-}
+func (a *WeightedAvgMetric) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (a *WeightedAvgMetric) Calculator() search.Calculator {
-	rv := &WeightedAvgCalculator{
-		src:    a.src,
-		weight: a.weight,
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return *new(search.Calculator)
 }
 
 type WeightedAvgCalculator struct {
@@ -143,31 +84,10 @@ type WeightedAvgCalculator struct {
 	weights float64
 }
 
-func (a *WeightedAvgCalculator) Value() float64 {
-	return a.val / a.weights
-}
+func (a *WeightedAvgCalculator) Value() float64 { _ = "STUB: not implemented"; return 0 }
 
-func (a *WeightedAvgCalculator) Consume(d *search.DocumentMatch) {
-	weight := 1.0
-	if a.weight != nil {
-		weightValues := a.weight.Numbers(d)
-		if len(weightValues) > 0 {
-			weight = weightValues[0]
-		}
-	}
-	for _, val := range a.src.Numbers(d) {
-		a.val += val * weight
-		a.weights += weight
-	}
-}
+func (a *WeightedAvgCalculator) Consume(d *search.DocumentMatch) { _ = "STUB: not implemented"; return }
 
-func (a *WeightedAvgCalculator) Merge(other search.Calculator) {
-	if other, ok := other.(*WeightedAvgCalculator); ok {
-		a.val += other.val
-		a.weights += other.weights
-	}
-}
+func (a *WeightedAvgCalculator) Merge(other search.Calculator) { _ = "STUB: not implemented"; return }
 
-func (a *WeightedAvgCalculator) Finish() {
-
-}
+func (a *WeightedAvgCalculator) Finish() { _ = "STUB: not implemented"; return }

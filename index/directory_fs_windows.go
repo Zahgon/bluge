@@ -14,12 +14,7 @@
 
 package index
 
-import (
-	"os"
-	"path/filepath"
-)
-
 func (d *FileSystemDirectory) remove(kind string, id uint64) error {
-	segmentPath := filepath.Join(d.path, d.fileName(kind, id))
-	return os.Remove(segmentPath)
+	_ = "STUB: not implemented"
+	return nil
 }

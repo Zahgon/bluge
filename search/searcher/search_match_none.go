@@ -21,39 +21,30 @@ import (
 type MatchNoneSearcher struct{}
 
 func NewMatchNoneSearcher(indexReader search.Reader, options search.SearcherOptions) (*MatchNoneSearcher, error) {
-	return &MatchNoneSearcher{}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (s *MatchNoneSearcher) Size() int {
-	return reflectStaticSizeMatchNoneSearcher + sizeOfPtr
-}
+func (s *MatchNoneSearcher) Size() int { _ = "STUB: not implemented"; return 0 }
 
-func (s *MatchNoneSearcher) Count() uint64 {
-	return uint64(0)
-}
+func (s *MatchNoneSearcher) Count() uint64 { _ = "STUB: not implemented"; return 0 }
 
-func (s *MatchNoneSearcher) Weight() float64 {
-	return 0
-}
+func (s *MatchNoneSearcher) Weight() float64 { _ = "STUB: not implemented"; return 0 }
 
-func (s *MatchNoneSearcher) SetQueryNorm(_ float64) {}
+func (s *MatchNoneSearcher) SetQueryNorm(_ float64) { _ = "STUB: not implemented"; return }
 
 func (s *MatchNoneSearcher) Next(ctx *search.Context) (*search.DocumentMatch, error) {
+	_ = "STUB: not implemented"
 	return nil, nil
 }
 
 func (s *MatchNoneSearcher) Advance(ctx *search.Context, number uint64) (*search.DocumentMatch, error) {
+	_ = "STUB: not implemented"
 	return nil, nil
 }
 
-func (s *MatchNoneSearcher) Close() error {
-	return nil
-}
+func (s *MatchNoneSearcher) Close() error { _ = "STUB: not implemented"; return nil }
 
-func (s *MatchNoneSearcher) Min() int {
-	return 0
-}
+func (s *MatchNoneSearcher) Min() int { _ = "STUB: not implemented"; return 0 }
 
-func (s *MatchNoneSearcher) DocumentMatchPoolSize() int {
-	return 0
-}
+func (s *MatchNoneSearcher) DocumentMatchPoolSize() int { _ = "STUB: not implemented"; return 0 }

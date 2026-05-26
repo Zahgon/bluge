@@ -15,8 +15,6 @@
 package de
 
 import (
-	"bytes"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -29,56 +27,11 @@ const (
 type GermanNormalizeFilter struct {
 }
 
-func NormalizeFilter() *GermanNormalizeFilter {
-	return &GermanNormalizeFilter{}
-}
+func NormalizeFilter() *GermanNormalizeFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *GermanNormalizeFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	for _, token := range input {
-		term := normalize(token.Term)
-		token.Term = term
-	}
-	return input
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func normalize(input []byte) []byte {
-	state := N
-	runes := bytes.Runes(input)
-	for i := 0; i < len(runes); i++ {
-		switch runes[i] {
-		case 'a', 'o':
-			state = U
-		case 'u':
-			if state == N {
-				state = U
-			} else {
-				state = V
-			}
-		case 'e':
-			if state == U {
-				runes = analysis.DeleteRune(runes, i)
-				i--
-			}
-			state = V
-		case 'i', 'q', 'y':
-			state = V
-		case 'ä':
-			runes[i] = 'a'
-			state = V
-		case 'ö':
-			runes[i] = 'o'
-			state = V
-		case 'ü':
-			runes[i] = 'u'
-			state = V
-		case 'ß':
-			runes[i] = 's'
-			i++
-			runes = analysis.InsertRune(runes, i, 's')
-			state = N
-		default:
-			state = N
-		}
-	}
-	return analysis.BuildTermFromRunes(runes)
-}
+func normalize(input []byte) []byte { _ = "STUB: not implemented"; return nil }

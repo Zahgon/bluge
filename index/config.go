@@ -15,13 +15,9 @@
 package index
 
 import (
-	"math"
-
 	segment "github.com/blugelabs/bluge_segment_api"
 
 	"github.com/blugelabs/bluge/index/mergeplan"
-	iceV1 "github.com/blugelabs/ice"
-	iceV2 "github.com/blugelabs/ice/v2"
 )
 
 type Config struct {
@@ -78,153 +74,86 @@ type Config struct {
 }
 
 func (config Config) WithSegmentType(typ string) Config {
-	config.SegmentType = typ
-	return config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 func (config Config) WithSegmentVersion(ver uint32) Config {
-	config.SegmentVersion = ver
-	return config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 func (config Config) WithPersisterNapTimeMSec(napTime int) Config {
-	config.PersisterNapTimeMSec = napTime
-	return config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 func (config Config) WithVirtualField(field segment.Field) Config {
-	config.virtualFields[field.Name()] = append(config.virtualFields[field.Name()], field)
-	return config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 func (config Config) WithNormCalc(calc func(field string, numTerms int) float32) Config {
-	config.NormCalc = calc
-	return config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 func (config Config) WithSegmentPlugin(plugin *SegmentPlugin) Config {
-	if _, ok := config.supportedSegmentPlugins[plugin.Type]; !ok {
-		config.supportedSegmentPlugins[plugin.Type] = map[uint32]*SegmentPlugin{}
-	}
-	config.supportedSegmentPlugins[plugin.Type][plugin.Version] = plugin
-	return config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 func (config Config) DisableOptimizeConjunction() Config {
-	config.OptimizeConjunction = false
-	return config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 func (config Config) DisableOptimizeConjunctionUnadorned() Config {
-	config.OptimizeConjunctionUnadorned = false
-	return config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 func (config Config) DisableOptimizeDisjunctionUnadorned() Config {
-	config.OptimizeDisjunctionUnadorned = false
-	return config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
-func (config Config) WithUnsafeBatches() Config {
-	config.UnsafeBatch = true
-	return config
-}
+func (config Config) WithUnsafeBatches() Config { _ = "STUB: not implemented"; return *new(Config) }
 
-func DefaultConfig(path string) Config {
-	rv := defaultConfig()
-	rv.DirectoryFunc = func() Directory {
-		return NewFileSystemDirectory(path)
-	}
-	return rv
-}
+func DefaultConfig(path string) Config { _ = "STUB: not implemented"; return *new(Config) }
 
-func InMemoryOnlyConfig() Config {
-	rv := defaultConfig()
-	rv.DirectoryFunc = func() Directory {
-		return NewInMemoryDirectory()
-	}
-	return rv
-}
+func InMemoryOnlyConfig() Config { _ = "STUB: not implemented"; return *new(Config) }
 
 func DefaultConfigWithDirectory(df func() Directory) Config {
-	rv := defaultConfig()
-	rv.DirectoryFunc = df
-	return rv
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
-func defaultConfig() Config {
-	rv := Config{
-		SegmentType:      iceV1.Type,
-		SegmentVersion:   iceV1.Version,
-		MergePlanOptions: mergeplan.DefaultMergePlanOptions,
-		DeletionPolicyFunc: func() DeletionPolicy {
-			return NewKeepNLatestDeletionPolicy(1)
-		},
+func defaultConfig() Config { _ = "STUB: not implemented"; return *new(Config) }
 
-		MergeBufferSize: 1024 * 1024,
+// Optimizations enabled
 
-		// Optimizations enabled
-		OptimizeConjunction:          true,
-		OptimizeConjunctionUnadorned: true,
-		OptimizeDisjunctionUnadorned: true,
+// DefaultPersisterNapTimeMSec is kept to zero as this helps in direct
+// persistence of segments with the default safe batch option.
+// If the default safe batch option results in high number of
+// files on disk, then users may initialize this configuration parameter
+// with higher values so that the persister will nap a bit within it's
+// work loop to favor better in-memory merging of segments to result
+// in fewer segment files on disk. But that may come with an indexing
+// performance overhead.
+// Unsafe batch users are advised to override this to higher value
+// for better performance especially with high data density.
 
-		MinSegmentsForInMemoryMerge: 2,
+// DefaultPersisterNapUnderNumFiles helps in controlling the pace of
+// persister. At times of a slow merger progress with heavy file merging
+// operations, its better to pace down the persister for letting the merger
+// to catch up within a range defined by this parameter.
+// Fewer files on disk (as per the merge plan) would result in keeping the
+// file handle usage under limit, faster disk merger and a healthier index.
+// Its been observed that such a loosely sync'ed introducer-persister-merger
+// trio results in better overall performance.
 
-		// DefaultPersisterNapTimeMSec is kept to zero as this helps in direct
-		// persistence of segments with the default safe batch option.
-		// If the default safe batch option results in high number of
-		// files on disk, then users may initialize this configuration parameter
-		// with higher values so that the persister will nap a bit within it's
-		// work loop to favor better in-memory merging of segments to result
-		// in fewer segment files on disk. But that may come with an indexing
-		// performance overhead.
-		// Unsafe batch users are advised to override this to higher value
-		// for better performance especially with high data density.
-		PersisterNapTimeMSec: 0,
-
-		// DefaultPersisterNapUnderNumFiles helps in controlling the pace of
-		// persister. At times of a slow merger progress with heavy file merging
-		// operations, its better to pace down the persister for letting the merger
-		// to catch up within a range defined by this parameter.
-		// Fewer files on disk (as per the merge plan) would result in keeping the
-		// file handle usage under limit, faster disk merger and a healthier index.
-		// Its been observed that such a loosely sync'ed introducer-persister-merger
-		// trio results in better overall performance.
-		PersisterNapUnderNumFiles: 1000,
-
-		MemoryPressurePauseThreshold: math.MaxInt32,
-
-		// VirtualFields allow you to describe a set of fields
-		// The index will behave as if all documents in this index were
-		// indexed with these fields, even though nothing is
-		// physically persisted about them in the index.
-		virtualFields: map[string][]segment.Field{},
-
-		NumAnalysisWorkers: 4,
-		AnalysisChan:       make(chan func()),
-		GoFunc: func(f func()) {
-			go f()
-		},
-
-		ValidateSnapshotCRC: true,
-
-		supportedSegmentPlugins: map[string]map[uint32]*SegmentPlugin{},
-	}
-
-	rv.WithSegmentPlugin(&SegmentPlugin{
-		Type:    iceV1.Type,
-		Version: iceV1.Version,
-		New:     iceV1.New,
-		Load:    iceV1.Load,
-		Merge:   iceV1.Merge,
-	})
-	rv.WithSegmentPlugin(&SegmentPlugin{
-		Type:    iceV2.Type,
-		Version: iceV2.Version,
-		New:     iceV2.New,
-		Load:    iceV2.Load,
-		Merge:   iceV2.Merge,
-	})
-
-	return rv
-}
+// VirtualFields allow you to describe a set of fields
+// The index will behave as if all documents in this index were
+// indexed with these fields, even though nothing is
+// physically persisted about them in the index.

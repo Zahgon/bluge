@@ -15,9 +15,6 @@
 package token
 
 import (
-	"bytes"
-	"unicode/utf8"
-
 	"github.com/blugelabs/bluge/analysis"
 )
 
@@ -26,42 +23,15 @@ type NgramFilter struct {
 	maxLength int
 }
 
-func NewNgramFilter(minLength, maxLength int) *NgramFilter {
-	return &NgramFilter{
-		minLength: minLength,
-		maxLength: maxLength,
-	}
-}
+func NewNgramFilter(minLength, maxLength int) *NgramFilter { _ = "STUB: not implemented"; return nil }
 
 func (s *NgramFilter) Filter(input analysis.TokenStream) analysis.TokenStream {
-	rv := make(analysis.TokenStream, 0, len(input))
-
-	for _, token := range input {
-		first := true
-		runeCount := utf8.RuneCount(token.Term)
-		runes := bytes.Runes(token.Term)
-		for i := 0; i < runeCount; i++ {
-			// index of the starting rune for this token
-			for ngramSize := s.minLength; ngramSize <= s.maxLength; ngramSize++ {
-				// build an ngram of this size starting at i
-				if i+ngramSize <= runeCount {
-					ngramTerm := analysis.BuildTermFromRunes(runes[i : i+ngramSize])
-					token := analysis.Token{
-						PositionIncr: 0,
-						Start:        token.Start,
-						End:          token.End,
-						Type:         token.Type,
-						Term:         ngramTerm,
-					}
-					if first {
-						token.PositionIncr = 1 // set first token to offset 1
-						first = false
-					}
-					rv = append(rv, &token)
-				}
-			}
-		}
-	}
-
-	return rv
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
+
+// index of the starting rune for this token
+
+// build an ngram of this size starting at i
+
+// set first token to offset 1

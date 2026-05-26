@@ -313,8 +313,4 @@ stessero
 stando
 `)
 
-func StopWords() analysis.TokenMap {
-	rv := analysis.NewTokenMap()
-	rv.LoadBytes(StopWordsBytes)
-	return rv
-}
+func StopWords() analysis.TokenMap { _ = "STUB: not implemented"; return *new(analysis.TokenMap) }

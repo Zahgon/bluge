@@ -15,10 +15,8 @@
 package search
 
 import (
-	"math"
 	"time"
 
-	"github.com/blugelabs/bluge/numeric"
 	"github.com/blugelabs/bluge/numeric/geo"
 )
 
@@ -64,131 +62,63 @@ type GeoPointValuesSource interface {
 
 type FieldSource string
 
-func Field(field string) FieldSource {
-	return FieldSource(field)
-}
+func Field(field string) FieldSource { _ = "STUB: not implemented"; return *new(FieldSource) }
 
-func (f FieldSource) Fields() []string {
-	return []string{string(f)}
-}
+func (f FieldSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
-func (f FieldSource) Value(match *DocumentMatch) []byte {
-	return firstTerm(RemoveNumericPaddedTerms(f.Values(match)))
-}
+func (f FieldSource) Value(match *DocumentMatch) []byte { _ = "STUB: not implemented"; return nil }
 
-func (f FieldSource) Values(match *DocumentMatch) [][]byte {
-	return match.DocValues(string(f))
-}
+func (f FieldSource) Values(match *DocumentMatch) [][]byte { _ = "STUB: not implemented"; return nil }
 
-func (f FieldSource) Number(match *DocumentMatch) float64 {
-	return firstNumber(f.Numbers(match))
-}
+func (f FieldSource) Number(match *DocumentMatch) float64 { _ = "STUB: not implemented"; return 0 }
 
-func (f FieldSource) Numbers(match *DocumentMatch) []float64 {
-	var rv []float64
-	for _, term := range f.Values(match) {
-		prefixCoded := numeric.PrefixCoded(term)
-		shift, err := prefixCoded.Shift()
-		if err == nil && shift == 0 {
-			i64, err := prefixCoded.Int64()
-			if err == nil {
-				f64 := numeric.Int64ToFloat64(i64)
-				rv = append(rv, f64)
-			}
-		}
-	}
-	return rv
-}
+func (f FieldSource) Numbers(match *DocumentMatch) []float64 { _ = "STUB: not implemented"; return nil }
 
 func (f FieldSource) Date(match *DocumentMatch) time.Time {
-	return firstDate(f.Dates(match))
+	_ = "STUB: not implemented"
+	return *new(time.Time)
 }
 
-func (f FieldSource) Dates(match *DocumentMatch) []time.Time {
-	var rv []time.Time
-	for _, term := range f.Values(match) {
-		prefixCoded := numeric.PrefixCoded(term)
-		shift, err := prefixCoded.Shift()
-		if err == nil && shift == 0 {
-			i64, err := prefixCoded.Int64()
-			if err == nil {
-				t := time.Unix(0, i64)
-				rv = append(rv, t)
-			}
-		}
-	}
-	return rv
-}
+func (f FieldSource) Dates(match *DocumentMatch) []time.Time { _ = "STUB: not implemented"; return nil }
 
 func (f FieldSource) GeoPoint(match *DocumentMatch) *geo.Point {
-	return firstGeoPoint(f.GeoPoints(match))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (f FieldSource) GeoPoints(match *DocumentMatch) []*geo.Point {
-	var rv []*geo.Point
-	for _, term := range f.Values(match) {
-		prefixCoded := numeric.PrefixCoded(term)
-		shift, err := prefixCoded.Shift()
-		if err == nil && shift == 0 {
-			i64, err := prefixCoded.Int64()
-			if err == nil {
-				rv = append(rv, &geo.Point{
-					Lon: geo.MortonUnhashLon(uint64(i64)),
-					Lat: geo.MortonUnhashLat(uint64(i64)),
-				})
-			}
-		}
-	}
-	return rv
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ScoreSource struct{}
 
-func DocumentScore() *ScoreSource {
-	return &ScoreSource{}
-}
+func DocumentScore() *ScoreSource { _ = "STUB: not implemented"; return nil }
 
-func (n *ScoreSource) Fields() []string {
-	return []string{}
-}
+func (n *ScoreSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
-func (n *ScoreSource) Value(d *DocumentMatch) []byte {
-	return numeric.MustNewPrefixCodedInt64(numeric.Float64ToInt64(d.Score), 0)
-}
+func (n *ScoreSource) Value(d *DocumentMatch) []byte { _ = "STUB: not implemented"; return nil }
 
-func (n *ScoreSource) Values(d *DocumentMatch) [][]byte {
-	return [][]byte{numeric.MustNewPrefixCodedInt64(numeric.Float64ToInt64(d.Score), 0)}
-}
+func (n *ScoreSource) Values(d *DocumentMatch) [][]byte { _ = "STUB: not implemented"; return nil }
 
-func (n *ScoreSource) Number(d *DocumentMatch) float64 {
-	return d.Score
-}
+func (n *ScoreSource) Number(d *DocumentMatch) float64 { _ = "STUB: not implemented"; return 0 }
 
-func (n *ScoreSource) Numbers(d *DocumentMatch) []float64 {
-	return []float64{d.Score}
-}
+func (n *ScoreSource) Numbers(d *DocumentMatch) []float64 { _ = "STUB: not implemented"; return nil }
 
 type MissingTextValueSource struct {
 	primary, replacement TextValueSource
 }
 
 func MissingTextValue(primary, replacement TextValueSource) *MissingTextValueSource {
-	return &MissingTextValueSource{
-		primary:     primary,
-		replacement: replacement,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (f *MissingTextValueSource) Fields() []string {
-	return append(f.primary.Fields(), f.replacement.Fields()...)
-}
+func (f *MissingTextValueSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (f *MissingTextValueSource) Value(match *DocumentMatch) []byte {
-	primaryValue := f.primary.Value(match)
-	if primaryValue == nil {
-		return f.replacement.Value(match)
-	}
-	return primaryValue
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type MissingNumericSource struct {
@@ -196,25 +126,15 @@ type MissingNumericSource struct {
 }
 
 func MissingNumeric(primary, replacement NumericValuesSource) *MissingNumericSource {
-	return &MissingNumericSource{
-		primary:     primary,
-		replacement: replacement,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (f *MissingNumericSource) Fields() []string {
-	var rv []string
-	rv = append(rv, f.primary.Fields()...)
-	rv = append(rv, f.replacement.Fields()...)
-	return rv
-}
+func (f *MissingNumericSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (f *MissingNumericSource) Numbers(match *DocumentMatch) []float64 {
-	primaryValues := f.primary.Numbers(match)
-	if len(primaryValues) == 0 {
-		return f.replacement.Numbers(match)
-	}
-	return primaryValues
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type MissingDateSource struct {
@@ -222,25 +142,15 @@ type MissingDateSource struct {
 }
 
 func MissingDate(primary, replacement DateValuesSource) *MissingDateSource {
-	return &MissingDateSource{
-		primary:     primary,
-		replacement: replacement,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (f *MissingDateSource) Fields() []string {
-	var rv []string
-	rv = append(rv, f.primary.Fields()...)
-	rv = append(rv, f.replacement.Fields()...)
-	return rv
-}
+func (f *MissingDateSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (f *MissingDateSource) Numbers(match *DocumentMatch) []time.Time {
-	primaryValues := f.primary.Dates(match)
-	if len(primaryValues) == 0 {
-		return f.replacement.Dates(match)
-	}
-	return primaryValues
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type MissingGeoPointSource struct {
@@ -248,25 +158,15 @@ type MissingGeoPointSource struct {
 }
 
 func MissingGeoPoints(primary, replacement GeoPointValuesSource) *MissingGeoPointSource {
-	return &MissingGeoPointSource{
-		primary:     primary,
-		replacement: replacement,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (f *MissingGeoPointSource) Fields() []string {
-	var rv []string
-	rv = append(rv, f.primary.Fields()...)
-	rv = append(rv, f.replacement.Fields()...)
-	return rv
-}
+func (f *MissingGeoPointSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (f *MissingGeoPointSource) GeoPoints(match *DocumentMatch) []*geo.Point {
-	primaryValues := f.primary.GeoPoints(match)
-	if len(primaryValues) == 0 {
-		return f.replacement.GeoPoints(match)
-	}
-	return primaryValues
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type FilteringTextSource struct {
@@ -275,77 +175,38 @@ type FilteringTextSource struct {
 }
 
 func FilterText(source TextValuesSource, filter func([]byte) bool) *FilteringTextSource {
-	return &FilteringTextSource{
-		source: source,
-		filter: filter,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (f *FilteringTextSource) Fields() []string {
-	return f.source.Fields()
-}
+func (f *FilteringTextSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (f *FilteringTextSource) Values(match *DocumentMatch) [][]byte {
-	var rv [][]byte
-	values := f.source.Values(match)
-	for _, val := range values {
-		if f.filter(val) {
-			rv = append(rv, val)
-		}
-	}
-	return rv
-}
-
-func firstTerm(sourceValues [][]byte) []byte {
-	if len(sourceValues) > 0 {
-		return sourceValues[0]
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func firstNumber(sourceValues []float64) float64 {
-	if len(sourceValues) > 0 {
-		return sourceValues[0]
-	}
-	return math.NaN()
-}
+func firstTerm(sourceValues [][]byte) []byte { _ = "STUB: not implemented"; return nil }
+
+func firstNumber(sourceValues []float64) float64 { _ = "STUB: not implemented"; return 0 }
 
 func firstDate(sourceValues []time.Time) time.Time {
-	if len(sourceValues) > 0 {
-		return sourceValues[0]
-	}
-	return time.Time{}
+	_ = "STUB: not implemented"
+	return *new(time.Time)
 }
 
-func firstGeoPoint(sourceValues []*geo.Point) *geo.Point {
-	if len(sourceValues) > 0 {
-		return sourceValues[0]
-	}
+func firstGeoPoint(sourceValues []*geo.Point) *geo.Point { _ = "STUB: not implemented"; return nil }
+
+func RemoveNumericPaddedTerms(sourceValues [][]byte) [][]byte {
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func RemoveNumericPaddedTerms(sourceValues [][]byte) [][]byte {
-	var allValidNumeric = true
-	var zeroPaddedNumeric [][]byte
-	for _, term := range sourceValues {
-		prefixCoded := numeric.PrefixCoded(term)
-		shift, err := prefixCoded.Shift()
-		if err == nil && shift == 0 {
-			zeroPaddedNumeric = append(zeroPaddedNumeric, term)
-		} else {
-			allValidNumeric = false
-			break
-		}
-	}
-	// if all terms we saw looked like valid numeric encoded terms
-	// AND there was at least one zero padded numeric term
-	// return only the zero padded numeric terms
-	if allValidNumeric && len(zeroPaddedNumeric) > 0 {
-		return zeroPaddedNumeric
-	}
-	// otherwise return all the terms
-	return sourceValues
-}
+// if all terms we saw looked like valid numeric encoded terms
+// AND there was at least one zero padded numeric term
+// return only the zero padded numeric terms
+
+// otherwise return all the terms
 
 type PointDistanceSource struct {
 	a, b GeoPointValueSource
@@ -353,60 +214,53 @@ type PointDistanceSource struct {
 }
 
 func NewGeoPointDistanceSource(a, b GeoPointValueSource, unit geo.DistanceUnit) *PointDistanceSource {
-	return &PointDistanceSource{
-		a:    a,
-		b:    b,
-		unit: unit,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (p PointDistanceSource) Fields() []string {
-	return append(p.a.Fields(), p.b.Fields()...)
-}
+func (p PointDistanceSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (p PointDistanceSource) Value(match *DocumentMatch) []byte {
-	distInt64 := numeric.Float64ToInt64(p.Number(match))
-	return numeric.MustNewPrefixCodedInt64(distInt64, 0)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (p PointDistanceSource) Values(match *DocumentMatch) [][]byte {
-	return [][]byte{p.Value(match)}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (p PointDistanceSource) Number(match *DocumentMatch) float64 {
-	pointA := p.a.GeoPoint(match)
-	pointB := p.b.GeoPoint(match)
-	dist := geo.Haversin(pointA.Lon, pointA.Lat, pointB.Lon, pointB.Lat)
-	// dist is returned in km, convert to desired unit
-	return geo.Convert(dist, geo.Kilometer, p.unit)
+	_ = "STUB: not implemented"
+	return 0
 }
 
+// dist is returned in km, convert to desired unit
+
 func (p PointDistanceSource) Numbers(match *DocumentMatch) []float64 {
-	return []float64{p.Number(match)}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ConstantGeoPointSource geo.Point
 
 func NewConstantGeoPointSource(p geo.Point) *ConstantGeoPointSource {
-	rv := ConstantGeoPointSource(p)
-	return &rv
-}
-
-func (p *ConstantGeoPointSource) Fields() []string {
+	_ = "STUB: not implemented"
 	return nil
 }
 
+func (p *ConstantGeoPointSource) Fields() []string { _ = "STUB: not implemented"; return nil }
+
 func (p *ConstantGeoPointSource) GeoPoint(_ *DocumentMatch) *geo.Point {
-	var gp = geo.Point(*p)
-	return &gp
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type ConstantTextValueSource []byte
 
-func (c ConstantTextValueSource) Fields() []string {
-	return nil
-}
+func (c ConstantTextValueSource) Fields() []string { _ = "STUB: not implemented"; return nil }
 
 func (c ConstantTextValueSource) Value(_ *DocumentMatch) []byte {
-	return c
+	_ = "STUB: not implemented"
+	return nil
 }

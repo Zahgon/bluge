@@ -15,8 +15,6 @@
 package collector
 
 import (
-	"container/heap"
-
 	"github.com/blugelabs/bluge/search"
 )
 
@@ -26,70 +24,36 @@ type collectStoreHeap struct {
 }
 
 func newStoreHeap(capacity int, compare collectorCompare) *collectStoreHeap {
-	rv := &collectStoreHeap{
-		heap:    make(search.DocumentMatchCollection, 0, capacity),
-		compare: compare,
-	}
-	heap.Init(rv)
-	return rv
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *collectStoreHeap) AddNotExceedingSize(doc *search.DocumentMatch,
 	size int) *search.DocumentMatch {
-	c.add(doc)
-	if c.Len() > size {
-		return c.removeLast()
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (c *collectStoreHeap) add(doc *search.DocumentMatch) {
-	heap.Push(c, doc)
-}
+func (c *collectStoreHeap) add(doc *search.DocumentMatch) { _ = "STUB: not implemented"; return }
 
 func (c *collectStoreHeap) removeLast() *search.DocumentMatch {
-	return heap.Pop(c).(*search.DocumentMatch)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *collectStoreHeap) Final(skip int, fixup collectorFixup) (search.DocumentMatchCollection, error) {
-	count := c.Len()
-	size := count - skip
-	if size <= 0 {
-		return make(search.DocumentMatchCollection, 0), nil
-	}
-	rv := make(search.DocumentMatchCollection, size)
-	for i := size - 1; i >= 0; i-- {
-		doc := heap.Pop(c).(*search.DocumentMatch)
-		rv[i] = doc
-		err := fixup(doc)
-		if err != nil {
-			return nil, err
-		}
-	}
-	return rv, nil
+	_ = "STUB: not implemented"
+	return *new(search.DocumentMatchCollection), nil
 }
 
 // heap interface implementation
 
-func (c *collectStoreHeap) Len() int {
-	return len(c.heap)
-}
+func (c *collectStoreHeap) Len() int { _ = "STUB: not implemented"; return 0 }
 
-func (c *collectStoreHeap) Less(i, j int) bool {
-	so := c.compare(c.heap[i], c.heap[j])
-	return -so < 0
-}
+func (c *collectStoreHeap) Less(i, j int) bool { _ = "STUB: not implemented"; return false }
 
-func (c *collectStoreHeap) Swap(i, j int) {
-	c.heap[i], c.heap[j] = c.heap[j], c.heap[i]
-}
+func (c *collectStoreHeap) Swap(i, j int) { _ = "STUB: not implemented"; return }
 
-func (c *collectStoreHeap) Push(x interface{}) {
-	c.heap = append(c.heap, x.(*search.DocumentMatch))
-}
+func (c *collectStoreHeap) Push(x interface{}) { _ = "STUB: not implemented"; return }
 
-func (c *collectStoreHeap) Pop() interface{} {
-	var rv *search.DocumentMatch
-	rv, c.heap = c.heap[len(c.heap)-1], c.heap[:len(c.heap)-1]
-	return rv
-}
+func (c *collectStoreHeap) Pop() interface{} { _ = "STUB: not implemented"; return nil }

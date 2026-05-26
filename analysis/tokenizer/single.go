@@ -20,26 +20,16 @@ import (
 
 type SingleTokenTokenizer struct{}
 
-func NewSingleTokenTokenizer() *SingleTokenTokenizer {
-	return &SingleTokenTokenizer{}
-}
+func NewSingleTokenTokenizer() *SingleTokenTokenizer { _ = "STUB: not implemented"; return nil }
 
 func (t *SingleTokenTokenizer) Tokenize(input []byte) analysis.TokenStream {
-	return MakeTokenStream(input)
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
 
-func MakeToken(input []byte) *analysis.Token {
-	return &analysis.Token{
-		Term:         input,
-		PositionIncr: 1,
-		Start:        0,
-		End:          len(input),
-		Type:         analysis.AlphaNumeric,
-	}
-}
+func MakeToken(input []byte) *analysis.Token { _ = "STUB: not implemented"; return nil }
 
 func MakeTokenStream(input []byte) analysis.TokenStream {
-	return analysis.TokenStream{
-		MakeToken(input),
-	}
+	_ = "STUB: not implemented"
+	return *new(analysis.TokenStream)
 }
